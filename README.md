@@ -39,7 +39,6 @@ src/partials/it|en/   blocchi comuni tradotti (offerte, preventivo, recensioni, 
 src/partials/hotel*.json  dati strutturati dell'hotel (hotel.en.json sovrascrive i testi in inglese)
 src/pages/it|en/      una pagina per file, con <!--meta {...}--> in cima; "alt" = stessa pagina nell'altra lingua
 assets/               css, js, logo (vengono copiati in site/)
-api/preventivo.js     funzione Vercel: preventivi e newsletter → email (Resend)
 build.py              genera site/ (anche sitemap.xml e robots.txt)
 site/                 il sito pronto da pubblicare: non modificarlo a mano
 ```
@@ -52,7 +51,7 @@ python -m http.server 5210 --directory duca-abruzzi/site
 
 Il build si ferma con un errore se una pagina ha un `alt` che non esiste nell'altra lingua o se rimane un segnaposto non sostituito. Ai link di CSS e JS aggiunge una versione automatica (`?v=…`), così dopo ogni modifica i browser scaricano i file nuovi.
 
-Il menu e le etichette di `main.js` (errori del form, età dei bambini, lightbox, newsletter) seguono la lingua di `<html lang>`. Il modulo inglese manda all'hotel gli stessi valori di quello italiano (trattamento, «come ci hai conosciuto»), più il campo `lingua: en`. Il telefono si scrive con il prefisso internazionale.
+Il menu e le etichette di `main.js` (errori del form, età dei bambini, lightbox, newsletter) seguono la lingua di `<html lang>`. Il messaggio WhatsApp della versione inglese è scritto in inglese. Il telefono si scrive con il prefisso internazionale.
 
 Nelle pagine, `{{img:nome-file.jpg}}` diventa l'URL completo della foto reale sul server dell'hotel. `{{crumbs}}` diventa il percorso «Home / Pagina».
 
@@ -83,11 +82,18 @@ Pasti, Open Bar, servizi inclusi e non, prezzi dei servizi aggiuntivi, supplemen
 
 ## ⚠ Da verificare prima di andare online
 1. **Immagini.** Sono caricate dal server dell'hotel. Per la produzione conviene scaricarle in `assets/img/` e convertirle in WebP/AVIF.
-2. **aggregateRating 4.2 / 500.** Sono i valori del brief, non verificati. Vanno sostituiti con i dati reali.
-3. **Check-in 14:00 / check-out 10:00.** Il sito attuale non li pubblica.
-4. **Offerte.** Il sito attuale pubblica solo «Bimbi gratis». «Prenota Prima» e «Speciale All Inclusive» sono testi di esempio.
-5. **Dove siamo.** Tempi e percorsi sono indicativi e le coordinate geo sono approssimate.
-6. **Celiachia.** La risposta rimanda al campo Note: va confermata con la cucina.
-7. **Modulo preventivo e newsletter.** Arrivano per email tramite la funzione `api/preventivo.js` (Vercel) e il servizio Resend. Su Vercel servono due variabili: `PREVENTIVO_EMAIL` (chi riceve) e `RESEND_API_KEY` (chiave del proprio account Resend). Opzionale: `RESEND_FROM` dopo aver verificato un dominio su Resend. Il sito scrive "inviata" solo se l'email è partita davvero. Se l'invio non riesce propone WhatsApp con il messaggio già compilato verso lo 085 4450700. Nessun dato viene salvato.
+7. **Modulo preventivo.** Al clic su «Invia richiesta su WhatsApp» il sito apre WhatsApp verso il numero dell'hotel (+39 085 4450700) con tutta la richiesta già scritta. L'ospite deve solo premere Invia. Nessun dato passa da server o email. La newsletter è stata tolta perché non avrebbe una destinazione: al suo posto ci sono i link ai social e a WhatsApp.
 8. **Testi in inglese.** Sono tradotti da me dai testi italiani: conviene una rilettura madrelingua prima della pubblicazione. Le recensioni restano citate in italiano, con un riassunto in inglese.
 9. **Privacy e cookie.** Le pagine Privacy e Cookie policy restano quelle del sito attuale (link esterni).
+
+## Solo dati veri (revisione del 29/11)
+Ogni informazione del sito viene dalle pagine ufficiali di hotelducadegliabruzzi.it. Ho tolto tutto ciò che non c'era:
+- **Valutazione e stelle:** il voto aggregato e le stelle delle recensioni.
+- **Orari:** check-in e check-out.
+- **Offerte inventate:** «Prenota Prima» e «Speciale All Inclusive». Resta solo «Bimbi gratis».
+- **Cucina:** la FAQ e la nota su celiachia e intolleranze.
+- **Percorsi:** i tempi di percorrenza.
+- **Frasi senza fonte:** «100% family friendly» e la didascalia «Sala Dudù» su una foto che il sito non indica come Sala Dudù.
+- **Dati strutturati:** fascia di prezzo e coordinate stimate.
+
+Le foto delle camere seguono l'abbinamento della pagina Camere ufficiale. Le altre foto (hall, esterno con piscina sul tetto, camere senza tipologia indicata) vengono dalla gallery ufficiale e non sono attribuite a una tipologia.

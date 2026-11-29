@@ -17,8 +17,10 @@
     agePh: "Age…", ageLabel: "Age of child %1 *", age0: "0 (under 1 year)", year: " year", years: " years",
     req: "Required field", reqBox: "Required", email: "Please enter a valid e-mail", tel: "Please enter a valid phone number",
     dates: "Departure must be after arrival", guests: "Add at least one guest", check: "Please check the highlighted fields.",
-    sending: "Sending…", send: "Send quote request", fail: "We couldn't send your request online. Send it on WhatsApp instead (the message is ready) or call +39 085 4450700.", failWa: "Send on WhatsApp",
-    waHello: "Hello, I would like a quote.", waArr: "Arrival", waDep: "Departure", waBoard: "Board", waAd: "Adults", waCh: "Children", waAges: "ages", waName: "Name", waTel: "Phone", waNotes: "Notes", nlFail: "Subscription failed, please try again later.",
+    send: "Send request on WhatsApp",
+    waIntro: "Hello, I would like a quote for a stay at Hotel Duca degli Abruzzi.", waArr: "Arrival", waDep: "Departure", waNights: "nights", waNight: "night",
+    waBoard: "Board", waAd: "Adults", waCh: "Children", waAges: "ages", waAge0: "under 1", waYrs: "", waName: "Name", waEmail: "E-mail", waTel: "Phone / WhatsApp",
+    waSource: "How I heard about you", waNotes: "Notes", waNews: "I'd like to receive offers and news", waYes: "yes", waThanks: "Thank you!",
     offer: "Interested in the offer: ", nlEmail: "Please enter a valid e-mail address.", nlPriv: "To subscribe, please confirm you have read the privacy policy.",
     nlOk: "Thank you! You're subscribed.", lbLabel: "Enlarged photo", lbClose: "Close", lbPrev: "Previous photo", lbNext: "Next photo"
   } : {
@@ -26,8 +28,10 @@
     agePh: "Età…", ageLabel: "Età bambino %1 *", age0: "0 (meno di 1 anno)", year: " anno", years: " anni",
     req: "Campo obbligatorio", reqBox: "Obbligatorio", email: "Inserisci un'e-mail valida", tel: "Inserisci un numero valido",
     dates: "La partenza deve essere dopo l'arrivo", guests: "Indica almeno un ospite", check: "Controlla i campi evidenziati.",
-    sending: "Invio in corso…", send: "Invia richiesta di preventivo", fail: "Non siamo riusciti a inviare la richiesta online. Mandala su WhatsApp (il messaggio è già pronto) o chiamaci allo 085 4450700.", failWa: "Invia su WhatsApp",
-    waHello: "Buongiorno, vorrei un preventivo.", waArr: "Arrivo", waDep: "Partenza", waBoard: "Trattamento", waAd: "Adulti", waCh: "Bambini", waAges: "età", waName: "Nome", waTel: "Telefono", waNotes: "Note", nlFail: "Iscrizione non riuscita, riprova più tardi.",
+    send: "Invia richiesta su WhatsApp",
+    waIntro: "Buongiorno, vorrei richiedere un preventivo per un soggiorno all'Hotel Duca degli Abruzzi.", waArr: "Arrivo", waDep: "Partenza", waNights: "notti", waNight: "notte",
+    waBoard: "Trattamento", waAd: "Adulti", waCh: "Bambini", waAges: "età", waAge0: "meno di 1 anno", waYrs: " anni", waName: "Nome", waEmail: "E-mail", waTel: "Telefono / WhatsApp",
+    waSource: "Come vi ho conosciuto", waNotes: "Note", waNews: "Desidero ricevere offerte e novità", waYes: "sì", waThanks: "Grazie!",
     offer: "Interessati all'offerta: ", nlEmail: "Inserisci un indirizzo e-mail valido.", nlPriv: "Per iscriverti conferma di aver letto l'informativa privacy.",
     nlOk: "Grazie! Iscrizione registrata.", lbLabel: "Foto ingrandita", lbClose: "Chiudi", lbPrev: "Foto precedente", lbNext: "Foto successiva"
   };
@@ -469,69 +473,53 @@
     var clear = function (e) { if (e.target.getAttribute("aria-invalid") === "true") markField(e.target, ""); };
     form.addEventListener("input", clear);
     form.addEventListener("change", clear);
-    // se l'invio online non riesce: messaggio WhatsApp già compilato verso l'hotel
-    var itDate = function (s) { return s ? s.split("-").reverse().join("/") : ""; };
-    var showFallback = function (d) {
-      var ages = Object.keys(d).filter(function (k) { return /^eta_bambino_/.test(k); }).sort().map(function (k) { return d[k]; });
+    // invio: si apre WhatsApp verso l'hotel con tutta la richiesta già scritta (l'ospite preme Invia)
+    var success2 = success;
+    var waLink = $("#form-wa");
+    var fmtDate = function (v) { return v ? v.split("-").reverse().join("/") : ""; };
+    var optText = function (sel) { var o = sel.selectedOptions[0]; return o && o.value ? o.text.trim() : ""; };
+    var buildMessage = function () {
+      var get = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; };
+      var arr = get("f-arrivo"), dep = get("f-partenza");
+      var n = Math.round((new Date(dep + "T12:00:00") - new Date(arr + "T12:00:00")) / 864e5);
+      var kids = Number(bambini.value) || 0;
+      var ages = $$("select", agesBox).map(function (sel) { return sel.value === "0" ? T.waAge0 : sel.value + T.waYrs; });
+      var tel = get("f-tel");
+      if ($(".input-prefix", form) && tel) tel = "+39 " + tel;
       var lines = [
-        T.waHello,
-        T.waArr + ": " + itDate(d.arrivo) + " · " + T.waDep + ": " + itDate(d.partenza),
-        T.waBoard + ": " + $("#f-trattamento").selectedOptions[0].text,
-        T.waAd + ": " + d.adulti + " · " + T.waCh + ": " + d.bambini + (ages.length ? " (" + T.waAges + " " + ages.join(", ") + ")" : ""),
-        T.waName + ": " + d.nome + " " + d.cognome + " · " + T.waTel + ": " + d.telefono + " · " + d.email
+        T.waIntro, "",
+        T.waArr + ": " + fmtDate(arr),
+        T.waDep + ": " + fmtDate(dep) + (n > 0 ? " (" + n + " " + (n === 1 ? T.waNight : T.waNights) + ")" : ""),
+        T.waBoard + ": " + optText($("#f-trattamento")),
+        T.waAd + ": " + $("#f-adulti").value,
+        T.waCh + ": " + kids + (kids ? " (" + T.waAges + ": " + ages.join(", ") + ")" : ""),
+        "",
+        T.waName + ": " + get("f-nome") + " " + get("f-cognome"),
+        T.waEmail + ": " + get("f-email"),
+        T.waTel + ": " + tel
       ];
-      if (d.note) lines.push(T.waNotes + ": " + d.note);
-      var url = "https://wa.me/390854450700?text=" + encodeURIComponent(lines.join("\n"));
-      errorBox.textContent = "";
-      var p = document.createElement("span"); p.textContent = T.fail;
-      var a = document.createElement("a");
-      a.className = "btn btn--primary form__wa"; a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = T.failWa;
-      errorBox.appendChild(p); errorBox.appendChild(a);
-      errorBox.hidden = false;
-      a.focus();
+      var src = optText($("#f-fonte"));
+      if (src) lines.push(T.waSource + ": " + src);
+      var note = get("f-note");
+      if (note) lines.push(T.waNotes + ": " + note);
+      var nlBox = $("input[name=newsletter]", form);
+      if (nlBox && nlBox.checked) lines.push(T.waNews + ": " + T.waYes);
+      lines.push("", T.waThanks);
+      return "https://wa.me/390854450700?text=" + encodeURIComponent(lines.join("\n"));
     };
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var bad = validate();
       if (bad) { errorBox.textContent = T.check; errorBox.hidden = false; bad.focus(); return; }
       errorBox.hidden = true;
-      var data = Object.fromEntries(new FormData(form).entries());
-      if ($(".input-prefix", form)) data.telefono = "+39 " + (data.telefono || "");
-      data.lingua = EN ? "en" : "it";
-      data.pagina = location.pathname;
-      var btn = $("button[type=submit]", form);
-      btn.disabled = true; btn.textContent = T.sending;
-      // nessuna conferma finta: "inviata" compare solo se il server ha davvero spedito la email
-      var endpoint = form.dataset.endpoint;
-      var send = endpoint
-        ? fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
-            .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(r.status); }); })
-        : Promise.reject(new Error("no endpoint"));
-      send.then(function () { success.hidden = false; success.focus(); form.reset(); renderAges(); })
-        .catch(function () { showFallback(data); })
-        .finally(function () { btn.disabled = false; btn.textContent = T.send; });
+      var url = buildMessage();
+      waLink.href = url;
+      window.open(url, "_blank", "noopener");
+      success2.hidden = false;
+      waLink.focus();
     });
-  }
-
-  /* ---------------------------------------------------------
-     14. Newsletter
-     --------------------------------------------------------- */
-  var nl = $("#nl-form");
-  if (nl) {
-    var nlMsg = $("#nl-msg");
-    nl.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var email = $("#nl-email").value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { nlMsg.textContent = T.nlEmail; return; }
-      if (!$("input[name=privacy]", nl).checked) { nlMsg.textContent = T.nlPriv; return; }
-      var nb = $("button", nl); nb.disabled = true;
-      fetch("/api/preventivo/", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tipo: "newsletter", email: email, lingua: EN ? "en" : "it", pagina: location.pathname, sito_web: $("input[name=sito_web]", nl) ? $("input[name=sito_web]", nl).value : "" }) })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(r.status); }); })
-        .then(function () { nlMsg.textContent = T.nlOk; nl.reset(); })
-        .catch(function () { nlMsg.textContent = T.nlFail; })
-        .finally(function () { nb.disabled = false; });
-    });
+    var editBtn = $("#form-edit");
+    if (editBtn) editBtn.addEventListener("click", function () { success2.hidden = true; $("button[type=submit]", form).focus(); });
   }
 
   /* ---------------------------------------------------------

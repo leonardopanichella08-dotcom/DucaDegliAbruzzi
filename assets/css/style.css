@@ -1024,3 +1024,29 @@ body.nav-open .mobile-bar { transform: translateY(calc(100% + 24px)); }
 .numbered p { margin: 0; color: var(--muted); }
 .numbered .tag { justify-self: start; margin-top: 8px; }
 @media (min-width: 1000px) { .numbered--2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; } .numbered--2 > li:nth-last-child(2) { border-bottom: 1px solid var(--line); } }
+
+/* =========================================================
+   OFFERTA IN EVIDENZA (unica offerta pubblicata dall'hotel)
+   ========================================================= */
+.offer-feature { display: grid; gap: clamp(24px, 4vw, 64px); grid-template-columns: minmax(0, 1fr); align-items: center; background: var(--white); border: 1px solid var(--line-soft); border-radius: var(--r-xl); padding: clamp(14px, 2vw, 22px); box-shadow: var(--shadow-soft); }
+.offer-feature > * { min-width: 0; }
+.offer-feature__media { border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 770 / 510; }
+.offer-feature__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+.offer-feature:hover .offer-feature__media img { transform: scale(1.04); }
+.offer-feature__text { padding: clamp(8px, 2vw, 24px); }
+.offer-feature__text p:not(.eyebrow):not(.lead) { color: var(--muted); }
+.offer-feature__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+@media (min-width: 900px) { .offer-feature { grid-template-columns: 6fr 5fr; } }
+
+/* fila di foto (altre camere) */
+.photo-row { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.photo-row .ph { aspect-ratio: 1; }
+@media (min-width: 800px) { .photo-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
+
+/* modulo: conferma WhatsApp */
+.form__success .btn { margin-top: 8px; }
+
+/* fascia social al posto della newsletter */
+.social-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (min-width: 900px) { .social-actions { justify-content: flex-end; } }
+.form__success { gap: 6px; }

@@ -11,9 +11,7 @@
             <li><span>Indirizzo</span>Via Carlo Maresca, 15 — 65015 Montesilvano (PE)</li>
           </ul>
         </div>
-
-        <!-- Invio: /api/preventivo (funzione Vercel, email via Resend). Se l invio non riesce il sito propone WhatsApp con il messaggio già pronto. -->
-        <form class="form" id="quote-form" novalidate data-endpoint="/api/preventivo/">
+        <form class="form" id="quote-form" novalidate>
           <fieldset>
             <legend class="form__legend">Soggiorno</legend>
             <div class="form__row form__row--2">
@@ -97,9 +95,6 @@
               <textarea id="f-note" name="note" rows="4" placeholder="Es. culla, intolleranze alimentari, camere comunicanti…"></textarea>
             </div>
           </fieldset>
-
-          <!-- campo trappola per i bot: nascosto alle persone -->
-          <div class="hp" aria-hidden="true"><label for="f-sito">Sito web</label><input id="f-sito" name="sito_web" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="checks">
             <label class="check">
               <input type="checkbox" name="privacy" required>
@@ -107,17 +102,18 @@
             </label>
             <label class="check">
               <input type="checkbox" name="newsletter">
-              <span>Desidero ricevere offerte e novità via e-mail</span>
+              <span>Desidero ricevere offerte e novità dall'hotel</span>
             </label>
           </div>
 
           <div class="form__error" id="form-error" role="alert" hidden></div>
-          <button class="btn btn--primary btn--lg btn--block" type="submit">Invia richiesta di preventivo</button>
-          <p class="form__note">* Campi obbligatori</p>
-
+          <button class="btn btn--primary btn--lg btn--block" type="submit">Invia richiesta su WhatsApp</button>
+          <p class="form__note">* Campi obbligatori · La richiesta viene inviata su WhatsApp al numero dell'hotel, +39 085 4450700.</p>
           <div class="form__success" id="form-success" hidden tabindex="-1">
-            <h3>Richiesta inviata</h3>
-            <p>Grazie! Ti contatteremo al più presto con la nostra proposta. Per urgenze chiama lo <a href="tel:+390854450700">085 4450700</a>.</p>
+            <h3>Ultimo passo su WhatsApp</h3>
+            <p>Si è aperto WhatsApp con la tua richiesta già scritta per l'hotel: premi <strong>Invia</strong> per mandarla.</p>
+            <a class="btn btn--primary" id="form-wa" href="https://wa.me/390854450700" target="_blank" rel="noopener">Apri WhatsApp</a>
+            <button class="btn btn--text" type="button" id="form-edit">Modifica la richiesta</button>
           </div>
         </form>
       </div>

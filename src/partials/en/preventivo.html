@@ -12,9 +12,7 @@
             <li><span>Address</span>Via Carlo Maresca, 15 — 65015 Montesilvano (PE), Italy</li>
           </ul>
         </div>
-
-        <!-- Sent to /api/preventivo (Vercel function, e-mail via Resend). If sending fails, the site offers WhatsApp with the message ready. -->
-        <form class="form" id="quote-form" novalidate data-endpoint="/api/preventivo/">
+        <form class="form" id="quote-form" novalidate>
           <fieldset>
             <legend class="form__legend">Your stay</legend>
             <div class="form__row form__row--2">
@@ -95,9 +93,6 @@
               <textarea id="f-note" name="note" rows="4" placeholder="E.g. cot, food intolerances, connecting rooms…"></textarea>
             </div>
           </fieldset>
-
-          <!-- campo trappola per i bot: nascosto alle persone -->
-          <div class="hp" aria-hidden="true"><label for="f-sito">Sito web</label><input id="f-sito" name="sito_web" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="checks">
             <label class="check">
               <input type="checkbox" name="privacy" required>
@@ -105,17 +100,18 @@
             </label>
             <label class="check">
               <input type="checkbox" name="newsletter">
-              <span>I'd like to receive offers and news by e-mail</span>
+              <span>I'd like to receive offers and news from the hotel</span>
             </label>
           </div>
 
           <div class="form__error" id="form-error" role="alert" hidden></div>
-          <button class="btn btn--primary btn--lg btn--block" type="submit">Send quote request</button>
-          <p class="form__note">* Required fields</p>
-
+          <button class="btn btn--primary btn--lg btn--block" type="submit">Send request on WhatsApp</button>
+          <p class="form__note">* Required fields · Your request is sent on WhatsApp to the hotel's number, +39 085 4450700.</p>
           <div class="form__success" id="form-success" hidden tabindex="-1">
-            <h3>Request sent</h3>
-            <p>Thank you! We'll get back to you as soon as possible with our offer. For urgent matters call <a href="tel:+390854450700">+39 085 4450700</a>.</p>
+            <h3>One last step on WhatsApp</h3>
+            <p>WhatsApp has opened with your request already written for the hotel: tap <strong>Send</strong> to send it.</p>
+            <a class="btn btn--primary" id="form-wa" href="https://wa.me/390854450700" target="_blank" rel="noopener">Open WhatsApp</a>
+            <button class="btn btn--text" type="button" id="form-edit">Edit your request</button>
           </div>
         </form>
       </div>
