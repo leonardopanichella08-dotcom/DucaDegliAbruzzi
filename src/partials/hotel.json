@@ -41,10 +41,6 @@
     "value": "IT068024A12MUHAQND"
   },
   "vatID": "IT01538020684",
-  "parentOrganization": {
-    "@type": "Organization",
-    "name": "GM Hotels"
-  },
   "sameAs": [
     "https://www.facebook.com/hotelduca/",
     "https://www.instagram.com/hotelduca/"
