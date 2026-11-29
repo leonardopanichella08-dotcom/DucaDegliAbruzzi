@@ -525,7 +525,7 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { nlMsg.textContent = T.nlEmail; return; }
       if (!$("input[name=privacy]", nl).checked) { nlMsg.textContent = T.nlPriv; return; }
       var nb = $("button", nl); nb.disabled = true;
-      fetch("/api/preventivo", { method: "POST", headers: { "Content-Type": "application/json" },
+      fetch("/api/preventivo/", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ tipo: "newsletter", email: email, lingua: EN ? "en" : "it", pagina: location.pathname, sito_web: $("input[name=sito_web]", nl) ? $("input[name=sito_web]", nl).value : "" }) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(r.status); }); })
         .then(function () { nlMsg.textContent = T.nlOk; nl.reset(); })
