@@ -39,6 +39,7 @@ src/partials/it|en/   blocchi comuni tradotti (offerte, preventivo, recensioni, 
 src/partials/hotel*.json  dati strutturati dell'hotel (hotel.en.json sovrascrive i testi in inglese)
 src/pages/it|en/      una pagina per file, con <!--meta {...}--> in cima; "alt" = stessa pagina nell'altra lingua
 assets/               css, js, logo (vengono copiati in site/)
+api/preventivo.js     funzione Vercel: preventivi e newsletter → email (Resend)
 build.py              genera site/ (anche sitemap.xml e robots.txt)
 site/                 il sito pronto da pubblicare: non modificarlo a mano
 ```
@@ -87,6 +88,6 @@ Pasti, Open Bar, servizi inclusi e non, prezzi dei servizi aggiuntivi, supplemen
 4. **Offerte.** Il sito attuale pubblica solo «Bimbi gratis». «Prenota Prima» e «Speciale All Inclusive» sono testi di esempio.
 5. **Dove siamo.** Tempi e percorsi sono indicativi e le coordinate geo sono approssimate.
 6. **Celiachia.** La risposta rimanda al campo Note: va confermata con la cucina.
-7. **Form.** Il preventivo va collegato con `data-endpoint` su `#quote-form` (oggi l'hotel usa MrPRENO), la newsletter al suo provider.
+7. **Modulo preventivo e newsletter.** Arrivano per email tramite la funzione `api/preventivo.js` (Vercel) e il servizio Resend. Su Vercel servono due variabili: `PREVENTIVO_EMAIL` (chi riceve) e `RESEND_API_KEY` (chiave del proprio account Resend). Opzionale: `RESEND_FROM` dopo aver verificato un dominio su Resend. Il sito scrive "inviata" solo se l'email è partita davvero. Se l'invio non riesce propone WhatsApp con il messaggio già compilato verso lo 085 4450700. Nessun dato viene salvato.
 8. **Testi in inglese.** Sono tradotti da me dai testi italiani: conviene una rilettura madrelingua prima della pubblicazione. Le recensioni restano citate in italiano, con un riassunto in inglese.
 9. **Privacy e cookie.** Le pagine Privacy e Cookie policy restano quelle del sito attuale (link esterni).

@@ -13,8 +13,8 @@
           </ul>
         </div>
 
-        <!-- Connect data-endpoint to the booking engine / CRM (the current site uses MrPRENO). Without an endpoint the form validates and shows the confirmation. -->
-        <form class="form" id="quote-form" novalidate data-endpoint="">
+        <!-- Sent to /api/preventivo (Vercel function, e-mail via Resend). If sending fails, the site offers WhatsApp with the message ready. -->
+        <form class="form" id="quote-form" novalidate data-endpoint="/api/preventivo">
           <fieldset>
             <legend class="form__legend">Your stay</legend>
             <div class="form__row form__row--2">
@@ -96,6 +96,8 @@
             </div>
           </fieldset>
 
+          <!-- campo trappola per i bot: nascosto alle persone -->
+          <div class="hp" aria-hidden="true"><label for="f-sito">Sito web</label><input id="f-sito" name="sito_web" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="checks">
             <label class="check">
               <input type="checkbox" name="privacy" required>
@@ -107,7 +109,7 @@
             </label>
           </div>
 
-          <p class="form__error" id="form-error" role="alert" hidden></p>
+          <div class="form__error" id="form-error" role="alert" hidden></div>
           <button class="btn btn--primary btn--lg btn--block" type="submit">Send quote request</button>
           <p class="form__note">* Required fields</p>
 

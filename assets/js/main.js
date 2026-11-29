@@ -17,7 +17,8 @@
     agePh: "Age…", ageLabel: "Age of child %1 *", age0: "0 (under 1 year)", year: " year", years: " years",
     req: "Required field", reqBox: "Required", email: "Please enter a valid e-mail", tel: "Please enter a valid phone number",
     dates: "Departure must be after arrival", guests: "Add at least one guest", check: "Please check the highlighted fields.",
-    sending: "Sending…", send: "Send quote request", fail: "Sending failed. Please try again or call +39 085 4450700.",
+    sending: "Sending…", send: "Send quote request", fail: "We couldn't send your request online. Send it on WhatsApp instead (the message is ready) or call +39 085 4450700.", failWa: "Send on WhatsApp",
+    waHello: "Hello, I would like a quote.", waArr: "Arrival", waDep: "Departure", waBoard: "Board", waAd: "Adults", waCh: "Children", waAges: "ages", waName: "Name", waTel: "Phone", waNotes: "Notes", nlFail: "Subscription failed, please try again later.",
     offer: "Interested in the offer: ", nlEmail: "Please enter a valid e-mail address.", nlPriv: "To subscribe, please confirm you have read the privacy policy.",
     nlOk: "Thank you! You're subscribed.", lbLabel: "Enlarged photo", lbClose: "Close", lbPrev: "Previous photo", lbNext: "Next photo"
   } : {
@@ -25,7 +26,8 @@
     agePh: "Età…", ageLabel: "Età bambino %1 *", age0: "0 (meno di 1 anno)", year: " anno", years: " anni",
     req: "Campo obbligatorio", reqBox: "Obbligatorio", email: "Inserisci un'e-mail valida", tel: "Inserisci un numero valido",
     dates: "La partenza deve essere dopo l'arrivo", guests: "Indica almeno un ospite", check: "Controlla i campi evidenziati.",
-    sending: "Invio in corso…", send: "Invia richiesta di preventivo", fail: "Invio non riuscito. Riprova o chiamaci allo 085 4450700.",
+    sending: "Invio in corso…", send: "Invia richiesta di preventivo", fail: "Non siamo riusciti a inviare la richiesta online. Mandala su WhatsApp (il messaggio è già pronto) o chiamaci allo 085 4450700.", failWa: "Invia su WhatsApp",
+    waHello: "Buongiorno, vorrei un preventivo.", waArr: "Arrivo", waDep: "Partenza", waBoard: "Trattamento", waAd: "Adulti", waCh: "Bambini", waAges: "età", waName: "Nome", waTel: "Telefono", waNotes: "Note", nlFail: "Iscrizione non riuscita, riprova più tardi.",
     offer: "Interessati all'offerta: ", nlEmail: "Inserisci un indirizzo e-mail valido.", nlPriv: "Per iscriverti conferma di aver letto l'informativa privacy.",
     nlOk: "Grazie! Iscrizione registrata.", lbLabel: "Foto ingrandita", lbClose: "Chiudi", lbPrev: "Foto precedente", lbNext: "Foto successiva"
   };
@@ -154,7 +156,8 @@
     "main .stats", "main .cards-4 > *", "main .cards-3:not(.rail) > *", "main .cards-2 > *", "main .rail",
     "main .rooms__text > *", "main .faq__item", "main .quote__intro > *", "main .form",
     "main .room-card__body > *", "main .pricelist li", "main .notice", "main .route", "main .checklist > li",
-    "main .filters", "main .cta-band > *", "main .prose > *", "main .glide", "main .feature-list > *"
+    "main .filters", "main .cta-band > *", "main .prose > *", "main .glide", "main .feature-list > *",
+    "main .statement > *", "main .numbered > li", "main .band__panel", "main .duo__panel", "main .tabs__list", "main .note-line"
   ].join(",");
   var UNVEIL = "main .ph, main .trio .ph, main .room-card__media, main .bento__item, main .map";
 
@@ -466,6 +469,27 @@
     var clear = function (e) { if (e.target.getAttribute("aria-invalid") === "true") markField(e.target, ""); };
     form.addEventListener("input", clear);
     form.addEventListener("change", clear);
+    // se l'invio online non riesce: messaggio WhatsApp già compilato verso l'hotel
+    var itDate = function (s) { return s ? s.split("-").reverse().join("/") : ""; };
+    var showFallback = function (d) {
+      var ages = Object.keys(d).filter(function (k) { return /^eta_bambino_/.test(k); }).sort().map(function (k) { return d[k]; });
+      var lines = [
+        T.waHello,
+        T.waArr + ": " + itDate(d.arrivo) + " · " + T.waDep + ": " + itDate(d.partenza),
+        T.waBoard + ": " + $("#f-trattamento").selectedOptions[0].text,
+        T.waAd + ": " + d.adulti + " · " + T.waCh + ": " + d.bambini + (ages.length ? " (" + T.waAges + " " + ages.join(", ") + ")" : ""),
+        T.waName + ": " + d.nome + " " + d.cognome + " · " + T.waTel + ": " + d.telefono + " · " + d.email
+      ];
+      if (d.note) lines.push(T.waNotes + ": " + d.note);
+      var url = "https://wa.me/390854450700?text=" + encodeURIComponent(lines.join("\n"));
+      errorBox.textContent = "";
+      var p = document.createElement("span"); p.textContent = T.fail;
+      var a = document.createElement("a");
+      a.className = "btn btn--primary form__wa"; a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = T.failWa;
+      errorBox.appendChild(p); errorBox.appendChild(a);
+      errorBox.hidden = false;
+      a.focus();
+    };
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var bad = validate();
@@ -477,12 +501,14 @@
       data.pagina = location.pathname;
       var btn = $("button[type=submit]", form);
       btn.disabled = true; btn.textContent = T.sending;
+      // nessuna conferma finta: "inviata" compare solo se il server ha davvero spedito la email
       var endpoint = form.dataset.endpoint;
       var send = endpoint
-        ? fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }).then(function (r) { if (!r.ok) throw new Error(r.status); })
-        : Promise.resolve();
+        ? fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+            .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(r.status); }); })
+        : Promise.reject(new Error("no endpoint"));
       send.then(function () { success.hidden = false; success.focus(); form.reset(); renderAges(); })
-        .catch(function () { errorBox.textContent = T.fail; errorBox.hidden = false; })
+        .catch(function () { showFallback(data); })
         .finally(function () { btn.disabled = false; btn.textContent = T.send; });
     });
   }
@@ -498,9 +524,13 @@
       var email = $("#nl-email").value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { nlMsg.textContent = T.nlEmail; return; }
       if (!$("input[name=privacy]", nl).checked) { nlMsg.textContent = T.nlPriv; return; }
-      // TODO: collegare al provider newsletter
-      nlMsg.textContent = T.nlOk;
-      nl.reset();
+      var nb = $("button", nl); nb.disabled = true;
+      fetch("/api/preventivo", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ tipo: "newsletter", email: email, lingua: EN ? "en" : "it", pagina: location.pathname, sito_web: $("input[name=sito_web]", nl) ? $("input[name=sito_web]", nl).value : "" }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(r.status); }); })
+        .then(function () { nlMsg.textContent = T.nlOk; nl.reset(); })
+        .catch(function () { nlMsg.textContent = T.nlFail; })
+        .finally(function () { nb.disabled = false; });
     });
   }
 
@@ -559,5 +589,46 @@
      --------------------------------------------------------- */
   $$('a[href^="#"]').forEach(function (a) {
     a.addEventListener("click", function () { header.classList.remove("is-hidden"); });
+  });
+  /* ---------------------------------------------------------
+     17. Elenco con foto fissa: la foto segue la voce a schermo
+     --------------------------------------------------------- */
+  $$(".scrolly").forEach(function (box) {
+    var items = $$(".scrolly__item", box), pics = $$(".scrolly__media img", box);
+    if (!items.length) return;
+    var set = function (i) {
+      items.forEach(function (it, k) { it.classList.toggle("is-active", k === i); });
+      pics.forEach(function (im, k) { im.classList.toggle("is-active", k === i); if (k === i || k === i + 1) im.loading = "eager"; });
+    };
+    set(0);
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) set(items.indexOf(e.target)); });
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    items.forEach(function (it) { io.observe(it); });
+  });
+
+  /* ---------------------------------------------------------
+     18. Schede (club, servizi): tastiera con frecce, foto che entra
+     --------------------------------------------------------- */
+  $$(".tabs").forEach(function (box) {
+    var btns = $$(".tabs__btn", box), panels = $$(".tabs__panel", box);
+    var show = function (i, focus) {
+      btns.forEach(function (b, k) { b.setAttribute("aria-selected", String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+      panels.forEach(function (p, k) {
+        p.hidden = k !== i;
+        p.classList.remove("is-in");
+        if (k === i && !reduced) { void p.offsetWidth; p.classList.add("is-in"); }
+      });
+      if (focus) btns[i].focus();
+    };
+    btns.forEach(function (b, i) {
+      b.addEventListener("click", function () { show(i); });
+      b.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { e.preventDefault(); show((i + 1) % btns.length, true); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); show((i - 1 + btns.length) % btns.length, true); }
+      });
+    });
+    show(0);
   });
 })();

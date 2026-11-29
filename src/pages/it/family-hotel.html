@@ -37,28 +37,47 @@
 
     <section class="section section--sand">
       <div class="container">
-        <header class="section__head section__head--center">
-          <p class="eyebrow">I nostri servizi family</p>
-          <h2>Per i più piccoli e per chi li accompagna</h2>
+        <div class="statement" style="margin-bottom:clamp(56px,8vw,104px)">
+          <p class="eyebrow">Pensato per le famiglie</p>
+          <p class="big">Ogni età ha il suo spazio: <em>i bambini giocano</em>, i ragazzi si sfidano, i genitori finalmente si rilassano.</p>
+        </div>
+        <header class="section__head section__head--split">
+          <div>
+            <p class="eyebrow">I nostri servizi family</p>
+            <h2>Per i più piccoli e per chi li accompagna</h2>
+          </div>
         </header>
-        <div class="cards-3">
-          <article class="feature">
-            <span class="feature__icon"><svg><use href="#i-baby"/></svg></span>
+        <div class="tabs">
+          <div class="tabs__list" role="tablist" aria-label="Servizi family">
+          <button class="tabs__btn" type="button" role="tab" id="tab-0" aria-controls="panel-0">Sala Dudù</button>
+          <button class="tabs__btn" type="button" role="tab" id="tab-1" aria-controls="panel-1">Mini, Junior e Big Club</button>
+          <button class="tabs__btn" type="button" role="tab" id="tab-2" aria-controls="panel-2">Baby Menù</button>
+          </div>
+        <div class="tabs__panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+          <div class="tabs__media"><img src="{{img:crp420x560-family-2.jpg}}" alt="Sala Dudù con la parete dell'arca di Noè" width="420" height="560" loading="lazy" decoding="async"></div>
+          <div class="tabs__text">
             <h3>Sala Dudù</h3>
-            <p>Cucina attrezzata per neomamme e area giochi multimediale.</p>
-            <ul><li>Microonde, frigorifero e scaldabiberon</li><li>Giochi interattivi, console multimediali e Xbox</li></ul>
-          </article>
-          <article class="feature">
-            <span class="feature__icon"><svg><use href="#i-music"/></svg></span>
+            <p>Una cucina completamente attrezzata per preparare in autonomia i pasti dei più piccoli, e nella stessa sala un'area giochi multimediale.</p>
+            <ul><li>Microonde, frigorifero e scaldabiberon</li><li>Giochi interattivi e console multimediali</li><li>Xbox per i più grandi</li></ul>
+          </div>
+        </div>
+        <div class="tabs__panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+          <div class="tabs__media"><img src="{{img:crp420x560-family-3.jpg}}" alt="Bambini durante un laboratorio creativo" width="420" height="560" loading="lazy" decoding="async"></div>
+          <div class="tabs__text">
             <h3>Mini, Junior e Big Club</h3>
-            <p>Laboratori creativi, giochi in spiaggia, baby dance, cabaret, balli e tanto altro, divisi per età.</p>
+            <p>Laboratori creativi, giochi in spiaggia, baby dance, cabaret e balli, con attività divise per età.</p>
+            <ul><li>Mini Club per i più piccoli</li><li>Junior Club per i ragazzi</li><li>Big Club per gli adulti</li></ul>
             <a class="link-arrow" href="/animazione/">Il programma <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="feature">
-            <span class="feature__icon"><svg><use href="#i-food"/></svg></span>
+          </div>
+        </div>
+        <div class="tabs__panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2">
+          <div class="tabs__media"><img src="{{img:crp420x560-ristorante-3.jpg}}" alt="Bambino a tavola al ristorante" width="420" height="560" loading="lazy" decoding="async"></div>
+          <div class="tabs__text">
             <h3>Baby Menù</h3>
-            <p>Piatti semplici per i più piccoli, cucinati ogni giorno dallo chef Mirko: brodi vegetali e passati di verdura freschi. E nel pomeriggio, la merenda.</p>
-          </article>
+            <p>Piatti semplici per i più piccoli, cucinati ogni giorno dallo chef Mirko. E nel pomeriggio, la merenda.</p>
+            <ul><li>Brodi vegetali freschi</li><li>Passati di verdura</li><li>Seggioloni al ristorante</li></ul>
+          </div>
+        </div>
         </div>
       </div>
     </section>

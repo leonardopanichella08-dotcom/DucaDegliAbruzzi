@@ -37,31 +37,51 @@
 
     <section class="section section--sand">
       <div class="container">
-        <header class="section__head section__head--center">
-          <p class="eyebrow">Our entertainment</p>
-          <h2>A club for every age</h2>
+        <header class="section__head section__head--split">
+          <div>
+            <p class="eyebrow">Our entertainment</p>
+            <h2>A club for every age</h2>
+          </div>
         </header>
-        <div class="cards-4">
-          <article class="feature">
-            <span class="feature__icon"><svg><use href="#i-baby"/></svg></span>
+        <div class="tabs">
+          <div class="tabs__list" role="tablist" aria-label="Entertainment clubs">
+          <button class="tabs__btn" type="button" role="tab" id="tab-0" aria-controls="panel-0">Mini Club</button>
+          <button class="tabs__btn" type="button" role="tab" id="tab-1" aria-controls="panel-1">Junior Club</button>
+          <button class="tabs__btn" type="button" role="tab" id="tab-2" aria-controls="panel-2">Big Club</button>
+          <button class="tabs__btn" type="button" role="tab" id="tab-3" aria-controls="panel-3">Evening shows</button>
+          </div>
+        <div class="tabs__panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+          <div class="tabs__media"><img src="{{img:crp420x560-animazione-1.jpg}}" alt="Girls playing in the entertainment area" width="420" height="560" loading="lazy" decoding="async"></div>
+          <div class="tabs__text">
             <h3>Mini Club</h3>
+            <p>For little ones, between the beach and the hotel.</p>
             <ul><li>Baby dance</li><li>Creative workshops</li><li>Beach games</li><li>Indoor play area</li></ul>
-          </article>
-          <article class="feature">
-            <span class="feature__icon"><svg><use href="#i-game"/></svg></span>
+          </div>
+        </div>
+        <div class="tabs__panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+          <div class="tabs__media"><img src="{{img:crp420x560-game-1.jpg}}" alt="Boy playing on a console" width="420" height="560" loading="lazy" decoding="async"></div>
+          <div class="tabs__text">
             <h3>Junior Club</h3>
+            <p>Challenges and tournaments for teenagers.</p>
             <ul><li>Sports tournaments</li><li>Beach games</li><li>Game consoles</li><li>Table football tournaments</li></ul>
-          </article>
-          <article class="feature">
-            <span class="feature__icon"><svg><use href="#i-sun"/></svg></span>
+          </div>
+        </div>
+        <div class="tabs__panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2">
+          <div class="tabs__media"><img src="{{img:crp420x560-family-1.jpg}}" alt="Colour party on the beach" width="420" height="560" loading="lazy" decoding="async"></div>
+          <div class="tabs__text">
             <h3>Big Club</h3>
+            <p>Because grown-ups are on holiday too.</p>
             <ul><li>Morning workout</li><li>Sports tournaments and group dancing</li><li>Beach games</li><li>Carom billiards and table football</li></ul>
-          </article>
-          <article class="feature feature--dark">
-            <span class="feature__icon"><svg><use href="#i-music"/></svg></span>
+          </div>
+        </div>
+        <div class="tabs__panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3">
+          <div class="tabs__media"><img src="{{img:crp420x560-animazione-2.jpg}}" alt="Entertainer in traditional costume" width="420" height="560" loading="lazy" decoding="async"></div>
+          <div class="tabs__text">
             <h3>Evening shows</h3>
             <p>Cabaret, musicals and team games to end the day, with music by the pool.</p>
-          </article>
+            <ul><li>Cabaret</li><li>Musicals</li><li>Team games</li></ul>
+          </div>
+        </div>
         </div>
       </div>
     </section>

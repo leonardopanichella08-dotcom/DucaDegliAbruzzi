@@ -12,8 +12,8 @@
           </ul>
         </div>
 
-        <!-- Collegare data-endpoint al booking engine / CRM (oggi il sito usa MrPRENO). Senza endpoint il form valida e mostra la conferma. -->
-        <form class="form" id="quote-form" novalidate data-endpoint="">
+        <!-- Invio: /api/preventivo (funzione Vercel, email via Resend). Se l invio non riesce il sito propone WhatsApp con il messaggio già pronto. -->
+        <form class="form" id="quote-form" novalidate data-endpoint="/api/preventivo">
           <fieldset>
             <legend class="form__legend">Soggiorno</legend>
             <div class="form__row form__row--2">
@@ -98,6 +98,8 @@
             </div>
           </fieldset>
 
+          <!-- campo trappola per i bot: nascosto alle persone -->
+          <div class="hp" aria-hidden="true"><label for="f-sito">Sito web</label><input id="f-sito" name="sito_web" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="checks">
             <label class="check">
               <input type="checkbox" name="privacy" required>
@@ -109,7 +111,7 @@
             </label>
           </div>
 
-          <p class="form__error" id="form-error" role="alert" hidden></p>
+          <div class="form__error" id="form-error" role="alert" hidden></div>
           <button class="btn btn--primary btn--lg btn--block" type="submit">Invia richiesta di preventivo</button>
           <p class="form__note">* Campi obbligatori</p>
 

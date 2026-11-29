@@ -37,31 +37,51 @@
 
     <section class="section section--sand">
       <div class="container">
-        <header class="section__head section__head--center">
-          <p class="eyebrow">La nostra animazione</p>
-          <h2>Un club per ogni età</h2>
+        <header class="section__head section__head--split">
+          <div>
+            <p class="eyebrow">La nostra animazione</p>
+            <h2>Un club per ogni età</h2>
+          </div>
         </header>
-        <div class="cards-4">
-          <article class="feature">
-            <span class="feature__icon"><svg><use href="#i-baby"/></svg></span>
+        <div class="tabs">
+          <div class="tabs__list" role="tablist" aria-label="Club di animazione">
+          <button class="tabs__btn" type="button" role="tab" id="tab-0" aria-controls="panel-0">Mini Club</button>
+          <button class="tabs__btn" type="button" role="tab" id="tab-1" aria-controls="panel-1">Junior Club</button>
+          <button class="tabs__btn" type="button" role="tab" id="tab-2" aria-controls="panel-2">Big Club</button>
+          <button class="tabs__btn" type="button" role="tab" id="tab-3" aria-controls="panel-3">Spettacoli serali</button>
+          </div>
+        <div class="tabs__panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+          <div class="tabs__media"><img src="{{img:crp420x560-animazione-1.jpg}}" alt="Bambine che giocano nell'area animazione" width="420" height="560" loading="lazy" decoding="async"></div>
+          <div class="tabs__text">
             <h3>Mini Club</h3>
+            <p>Per i più piccoli, tra spiaggia e hotel.</p>
             <ul><li>Baby dance</li><li>Laboratori creativi</li><li>Giochi in spiaggia</li><li>Area giochi in hotel</li></ul>
-          </article>
-          <article class="feature">
-            <span class="feature__icon"><svg><use href="#i-game"/></svg></span>
+          </div>
+        </div>
+        <div class="tabs__panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+          <div class="tabs__media"><img src="{{img:crp420x560-game-1.jpg}}" alt="Ragazzo che gioca alla console" width="420" height="560" loading="lazy" decoding="async"></div>
+          <div class="tabs__text">
             <h3>Junior Club</h3>
+            <p>Sfide e tornei per i ragazzi.</p>
             <ul><li>Tornei sportivi</li><li>Giochi in spiaggia</li><li>Console di gioco</li><li>Tornei di biliardino</li></ul>
-          </article>
-          <article class="feature">
-            <span class="feature__icon"><svg><use href="#i-sun"/></svg></span>
+          </div>
+        </div>
+        <div class="tabs__panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2">
+          <div class="tabs__media"><img src="{{img:crp420x560-family-1.jpg}}" alt="Festa dei colori in spiaggia" width="420" height="560" loading="lazy" decoding="async"></div>
+          <div class="tabs__text">
             <h3>Big Club</h3>
-            <ul><li>Risveglio muscolare</li><li>Tornei sportivi e balli di gruppo</li><li>Giochi in spiaggia</li><li>Tornei di carambola e biliardino</li></ul>
-          </article>
-          <article class="feature feature--dark">
-            <span class="feature__icon"><svg><use href="#i-music"/></svg></span>
+            <p>Perché anche gli adulti sono in vacanza.</p>
+            <ul><li>Risveglio muscolare</li><li>Tornei sportivi e balli di gruppo</li><li>Giochi in spiaggia</li><li>Carambola e biliardino</li></ul>
+          </div>
+        </div>
+        <div class="tabs__panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3">
+          <div class="tabs__media"><img src="{{img:crp420x560-animazione-2.jpg}}" alt="Animatrice in costume tradizionale" width="420" height="560" loading="lazy" decoding="async"></div>
+          <div class="tabs__text">
             <h3>Spettacoli serali</h3>
             <p>Cabaret, musical e giochi a squadre per chiudere la giornata, con musica a bordo piscina.</p>
-          </article>
+            <ul><li>Cabaret</li><li>Musical</li><li>Giochi a squadre</li></ul>
+          </div>
+        </div>
         </div>
       </div>
     </section>

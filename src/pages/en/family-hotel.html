@@ -37,28 +37,47 @@
 
     <section class="section section--sand">
       <div class="container">
-        <header class="section__head section__head--center">
-          <p class="eyebrow">Our family services</p>
-          <h2>For little ones and the people who look after them</h2>
+        <div class="statement" style="margin-bottom:clamp(56px,8vw,104px)">
+          <p class="eyebrow">Made for families</p>
+          <p class="big">Every age has its own space: <em>children play</em>, teenagers compete, and parents finally relax.</p>
+        </div>
+        <header class="section__head section__head--split">
+          <div>
+            <p class="eyebrow">Our family services</p>
+            <h2>For little ones and the people who look after them</h2>
+          </div>
         </header>
-        <div class="cards-3">
-          <article class="feature">
-            <span class="feature__icon"><svg><use href="#i-baby"/></svg></span>
+        <div class="tabs">
+          <div class="tabs__list" role="tablist" aria-label="Family services">
+          <button class="tabs__btn" type="button" role="tab" id="tab-0" aria-controls="panel-0">Sala Dudù</button>
+          <button class="tabs__btn" type="button" role="tab" id="tab-1" aria-controls="panel-1">Mini, Junior and Big Club</button>
+          <button class="tabs__btn" type="button" role="tab" id="tab-2" aria-controls="panel-2">Baby Menu</button>
+          </div>
+        <div class="tabs__panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+          <div class="tabs__media"><img src="{{img:crp420x560-family-2.jpg}}" alt="Sala Dudù with the Noah's Ark mural" width="420" height="560" loading="lazy" decoding="async"></div>
+          <div class="tabs__text">
             <h3>Sala Dudù</h3>
-            <p>An equipped kitchen for new mums and a multimedia play area.</p>
-            <ul><li>Microwave, fridge and bottle warmer</li><li>Interactive games, multimedia consoles and Xbox</li></ul>
-          </article>
-          <article class="feature">
-            <span class="feature__icon"><svg><use href="#i-music"/></svg></span>
+            <p>A fully equipped kitchen to prepare little ones' meals yourself, and a multimedia play area in the same room.</p>
+            <ul><li>Microwave, fridge and bottle warmer</li><li>Interactive games and multimedia consoles</li><li>Xbox for older kids</li></ul>
+          </div>
+        </div>
+        <div class="tabs__panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+          <div class="tabs__media"><img src="{{img:crp420x560-family-3.jpg}}" alt="Children at a creative workshop" width="420" height="560" loading="lazy" decoding="async"></div>
+          <div class="tabs__text">
             <h3>Mini, Junior and Big Club</h3>
-            <p>Creative workshops, beach games, baby dance, cabaret, dancing and much more, organised by age.</p>
+            <p>Creative workshops, beach games, baby dance, cabaret and dancing, with activities organised by age.</p>
+            <ul><li>Mini Club for little ones</li><li>Junior Club for teenagers</li><li>Big Club for adults</li></ul>
             <a class="link-arrow" href="/en/entertainment/">The programme <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="feature">
-            <span class="feature__icon"><svg><use href="#i-food"/></svg></span>
+          </div>
+        </div>
+        <div class="tabs__panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2">
+          <div class="tabs__media"><img src="{{img:crp420x560-ristorante-3.jpg}}" alt="Child at the table in the restaurant" width="420" height="560" loading="lazy" decoding="async"></div>
+          <div class="tabs__text">
             <h3>Baby Menu</h3>
-            <p>Simple dishes for the little ones, cooked every day by chef Mirko: fresh vegetable broths and purées. And in the afternoon, a snack.</p>
-          </article>
+            <p>Simple dishes for the little ones, cooked every day by chef Mirko. And in the afternoon, a snack.</p>
+            <ul><li>Fresh vegetable broths</li><li>Vegetable purées</li><li>High chairs in the restaurant</li></ul>
+          </div>
+        </div>
         </div>
       </div>
     </section>
