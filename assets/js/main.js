@@ -159,7 +159,7 @@
     "main .section__head > *", "main .intro__text > *", "main .split__text > *",
     "main .stats", "main .cards-4 > *", "main .cards-3:not(.rail) > *", "main .cards-2 > *", "main .rail",
     "main .rooms__text > *", "main .faq__item", "main .quote__intro > *", "main .form",
-    "main .room-card__body > *", "main .pricelist li", "main .notice", "main .route", "main .checklist > li",
+    "main .room-card__body > *", "main .pricelist li", "main .notice", "main .route", "main .contact-line", "main .checklist > li",
     "main .filters", "main .cta-band > *", "main .prose > *", "main .glide", "main .feature-list > *",
     "main .statement > *", "main .numbered > li", "main .band__panel", "main .duo__panel", "main .tabs__list", "main .note-line"
   ].join(",");
