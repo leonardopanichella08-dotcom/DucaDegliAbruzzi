@@ -1098,3 +1098,22 @@ body.nav-open .mobile-bar { transform: translateY(calc(100% + 24px)); }
 
 /* hero: niente indicatore di scorrimento */
 .hero__scroll { display: none !important; }
+
+/* =========================================================
+   Senza barra in alto e senza pulsante fisso su mobile:
+   la lingua sta nell'header
+   ========================================================= */
+.topbar, .mobile-bar { display: none !important; }
+body { padding-bottom: 0 !important; }
+.header .lang { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: var(--pill); font-size: .7rem; font-weight: 600; letter-spacing: .08em; }
+.header .lang a { padding: 5px 9px; border-radius: var(--pill); color: var(--muted); text-decoration: none; line-height: 1; }
+.header .lang a:hover { color: var(--espresso); }
+.header .lang [aria-current] { background: var(--espresso); color: var(--ivory); }
+@media (max-width: 899px) {
+  .header__inner { gap: 10px; }
+  .brand img { height: 28px; }
+  .brand__sub { font-size: .5rem; letter-spacing: .22em; padding-left: 42px; margin-top: 3px; }
+  .header .lang a { padding: 5px 8px; }
+  .burger { width: 42px; height: 42px; }
+}
+@media (max-width: 359px) { .brand img { height: 24px; } .brand__sub { display: none; } }

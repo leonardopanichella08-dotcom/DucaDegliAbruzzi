@@ -67,21 +67,6 @@
     </defs>
   </svg>
 
-  <div class="topbar" role="region" aria-label="{{t:quick_contacts}}">
-    <div class="container topbar__inner">
-      <p class="topbar__info">
-        <a href="{{t:where}}">Via Carlo Maresca, 15 · Montesilvano (PE)</a>
-        <span class="topbar__sep" aria-hidden="true">·</span>
-        <a href="tel:+390854450700">Tel. +39 085 4450700</a>
-        <span class="topbar__sep" aria-hidden="true">·</span>
-        <a class="topbar__wa" href="https://wa.me/390854450700" rel="noopener" target="_blank">WhatsApp</a>
-      </p>
-      <nav class="lang" aria-label="{{t:lang_label}}">
-        {{lang_switch}}
-      </nav>
-    </div>
-  </div>
-
   <header class="header" id="header">
     <div class="container header__inner">
       <a class="brand" href="{{home}}" aria-label="{{t:home_label}}">
@@ -99,6 +84,9 @@
         </div>
       </nav>
 
+      <nav class="lang" aria-label="{{t:lang_label}}">
+        {{lang_switch}}
+      </nav>
       <a class="btn btn--primary header__cta" href="#preventivo">{{t:cta}}</a>
       <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="{{t:menu_open}}">
         <span></span><span></span>
@@ -112,13 +100,6 @@
 
 {{footer}}
 
-  <nav class="mobile-bar" aria-label="{{t:quick_actions}}">
-    <a href="tel:+390854450700" class="mobile-bar__call">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-      {{t:call}}
-    </a>
-    <a href="#preventivo" class="mobile-bar__quote">{{t:quote}}</a>
-  </nav>
 
   <script src="/assets/js/main.js" defer></script>
 </body>
