@@ -1,0 +1,120 @@
+    <!-- ============ QUOTE FORM (shared block) ============ -->
+    <!-- Option values stay in Italian so the hotel receives the same values from both languages. -->
+    <section class="section section--sand" id="preventivo" aria-labelledby="quote-title">
+      <div class="container quote">
+        <div class="quote__intro">
+          <p class="eyebrow">Contact form</p>
+          <h2 id="quote-title">Request a quote</h2>
+          <p>Tell us your dates, board and who's travelling: we'll reply with the best offer for your stay in Montesilvano.</p>
+          <ul class="quote__contacts">
+            <li><span>Phone</span><a href="tel:+390854450700">+39 085 4450700</a></li>
+            <li><span>WhatsApp</span><a href="https://wa.me/390854450700" rel="noopener" target="_blank">+39 085 4450700</a></li>
+            <li><span>Address</span>Via Carlo Maresca, 15 — 65015 Montesilvano (PE), Italy</li>
+          </ul>
+        </div>
+
+        <!-- Connect data-endpoint to the booking engine / CRM (the current site uses MrPRENO). Without an endpoint the form validates and shows the confirmation. -->
+        <form class="form" id="quote-form" novalidate data-endpoint="">
+          <fieldset>
+            <legend class="form__legend">Your stay</legend>
+            <div class="form__row form__row--2">
+              <div class="field">
+                <label for="f-arrivo">Arrival date *</label>
+                <input id="f-arrivo" name="arrivo" type="date" required>
+              </div>
+              <div class="field">
+                <label for="f-partenza">Departure date *</label>
+                <input id="f-partenza" name="partenza" type="date" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-trattamento">Choose your board *</label>
+              <select id="f-trattamento" name="trattamento" required>
+                <option value="" selected disabled>Select…</option>
+                <option value="Pernottamento e colazione">Bed &amp; breakfast</option>
+                <option value="Mezza Pensione">Half board</option>
+                <option value="All Inclusive">All Inclusive</option>
+                <option value="Pensione Completa All Inclusive">Full board All Inclusive</option>
+              </select>
+            </div>
+            <div class="form__row form__row--2">
+              <div class="field">
+                <label for="f-adulti">Adults *</label>
+                <select id="f-adulti" name="adulti" required>
+                  <option value="0">0</option><option value="1">1</option><option value="2" selected>2</option>
+                  <option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-bambini">Children</label>
+                <select id="f-bambini" name="bambini">
+                  <option value="0" selected>0</option><option value="1">1</option><option value="2">2</option>
+                  <option value="3">3</option><option value="4">4</option>
+                </select>
+              </div>
+            </div>
+            <div class="form__row form__row--ages" id="child-ages" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="form__legend">Your details</legend>
+            <div class="form__row form__row--2">
+              <div class="field">
+                <label for="f-nome">First name *</label>
+                <input id="f-nome" name="nome" type="text" autocomplete="given-name" required>
+              </div>
+              <div class="field">
+                <label for="f-cognome">Last name *</label>
+                <input id="f-cognome" name="cognome" type="text" autocomplete="family-name" required>
+              </div>
+            </div>
+            <div class="form__row form__row--2">
+              <div class="field">
+                <label for="f-email">E-mail *</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+              </div>
+              <div class="field">
+                <label for="f-tel">Phone / WhatsApp, with country code *</label>
+                <input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="+44 20 1234 5678" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-fonte">How did you hear about us?</label>
+              <select id="f-fonte" name="fonte">
+                <option value="" selected>Select…</option>
+                <option value="Ricerca su Google">Google search</option>
+                <option value="Passaparola">Word of mouth</option>
+                <option value="Facebook">Facebook</option>
+                <option value="Clienti altri Hotel GM Hotels">Guest of another GM Hotels property</option>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="Altro">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-note">Notes / Special requests</label>
+              <textarea id="f-note" name="note" rows="4" placeholder="E.g. cot, food intolerances, connecting rooms…"></textarea>
+            </div>
+          </fieldset>
+
+          <div class="checks">
+            <label class="check">
+              <input type="checkbox" name="privacy" required>
+              <span>I have read and accept the <a href="https://www.hotelducadegliabruzzi.it/en/#privacy">privacy policy</a> *</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" name="newsletter">
+              <span>I'd like to receive offers and news by e-mail</span>
+            </label>
+          </div>
+
+          <p class="form__error" id="form-error" role="alert" hidden></p>
+          <button class="btn btn--primary btn--lg btn--block" type="submit">Send quote request</button>
+          <p class="form__note">* Required fields</p>
+
+          <div class="form__success" id="form-success" hidden tabindex="-1">
+            <h3>Request sent</h3>
+            <p>Thank you! We'll get back to you as soon as possible with our offer. For urgent matters call <a href="tel:+390854450700">+39 085 4450700</a>.</p>
+          </div>
+        </form>
+      </div>
+    </section>

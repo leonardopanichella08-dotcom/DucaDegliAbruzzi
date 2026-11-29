@@ -1,0 +1,8 @@
+# generato da build.py (Vercel lo ricrea a ogni deploy)
+site/
+# kit del logo originale scompattato: i file usati sono in assets/logo/
+_logo_kit_src/
+__pycache__/
+.vercel/
+.DS_Store
+Thumbs.db

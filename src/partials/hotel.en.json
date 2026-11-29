@@ -1,0 +1,19 @@
+{
+  "description": "3-star family hotel in Montesilvano (Pescara, Italy), 80 metres from the Adriatic sea. The first hotel in Abruzzo to offer an All Inclusive Family package with an unlimited Open Bar at the hotel and on the beach, a third-floor panoramic pool, Mini, Junior and Big Club entertainment and the Sala Dudù for new mums and children.",
+  "areaServed": ["Montesilvano", "Pescara", "Abruzzo", "Adriatic Riviera"],
+  "petsAllowed": "Small pets allowed except in the restaurant (final cleaning supplement €100)",
+  "amenityFeature": [
+    { "@type": "LocationFeatureSpecification", "name": "Third-floor panoramic pool with sea view", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Private beach 100 metres away (umbrella, deckchair and sunbed per room)", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Unlimited Open Bar at the hotel, pool and beach", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Mini, Junior and Big Club entertainment", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Sala Dudù with kitchen for new mums", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Baby Menu and afternoon snack", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Restaurant with show-cooking buffet", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Free Wi-Fi throughout", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "24-hour reception", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Free unattended parking", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Free bicycles with child seats", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "3D Virtual Playroom and driving simulators", "value": true }
+  ]
+}

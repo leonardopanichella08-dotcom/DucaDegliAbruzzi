@@ -1,0 +1,56 @@
+{
+  "@type": ["Hotel", "LodgingBusiness"],
+  "@id": "https://www.hotelducadegliabruzzi.it/#hotel",
+  "name": "Hotel Duca degli Abruzzi",
+  "alternateName": "Duca degli Abruzzi All Inclusive Family Hotel",
+  "description": "Hotel 3 stelle per famiglie a Montesilvano (Pescara), a 80 metri dal mare della Riviera Adriatica. Primo in Abruzzo con formula All Inclusive Family e Open Bar illimitato in hotel e in spiaggia, piscina panoramica al terzo piano, animazione Mini, Junior e Big Club, Sala Dudù per neomamme e bambini.",
+  "url": "https://www.hotelducadegliabruzzi.it/",
+  "logo": "https://www.hotelducadegliabruzzi.it/assets/logo/duca_orizzontale_primario.png",
+  "image": [
+    "https://www.hotelducadegliabruzzi.it/inc/scripts/source/www.hotelducadegliabruzzi.it/crp1920x790-spiaggia-home.jpg",
+    "https://www.hotelducadegliabruzzi.it/inc/scripts/source/www.hotelducadegliabruzzi.it/crp1920x790-piscina-home.jpg",
+    "https://www.hotelducadegliabruzzi.it/inc/scripts/source/www.hotelducadegliabruzzi.it/crp960x980-index-big-2.jpg"
+  ],
+  "telephone": "+390854450700",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Via Carlo Maresca 15",
+    "addressLocality": "Montesilvano",
+    "addressRegion": "PE",
+    "postalCode": "65015",
+    "addressCountry": "IT"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 42.5135, "longitude": 14.1492 },
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=Hotel+Duca+degli+Abruzzi+Via+Carlo+Maresca+15+Montesilvano",
+  "areaServed": ["Montesilvano", "Pescara", "Abruzzo", "Riviera Adriatica"],
+  "starRating": { "@type": "Rating", "ratingValue": "3" },
+  "priceRange": "€€",
+  "currenciesAccepted": "EUR",
+  "checkinTime": "14:00",
+  "checkoutTime": "10:00",
+  "petsAllowed": "Animali di piccola taglia ammessi, esclusa la sala ristorante (supplemento pulizia finale 100 €)",
+  "identifier": { "@type": "PropertyValue", "propertyID": "CIN", "value": "IT068024A12MUHAQND" },
+  "vatID": "IT01538020684",
+  "parentOrganization": { "@type": "Organization", "name": "GM Hotels" },
+  "sameAs": ["https://www.facebook.com/hotelduca/", "https://www.instagram.com/hotelduca/"],
+  "amenityFeature": [
+    { "@type": "LocationFeatureSpecification", "name": "Piscina panoramica al terzo piano con vista mare", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Spiaggia privata a 100 metri (ombrellone, sdraio e lettino per camera)", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Open Bar illimitato in hotel, in piscina e in spiaggia", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Animazione Mini, Junior e Big Club", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Sala Dudù con cucina per neomamme", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Baby Menù e merenda pomeridiana", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Ristorante con show cooking a buffet", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Wi-Fi gratuito in tutta la struttura", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Reception 24 ore", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Parcheggio gratuito non custodito", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Biciclette gratuite con seggiolini", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Virtual Playroom 3D e simulatori di guida", "value": true }
+  ],
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.2", "bestRating": "5", "worstRating": "1", "reviewCount": "500" },
+  "review": [
+    { "@type": "Review", "author": { "@type": "Person", "name": "Katiuscia C" }, "name": "Vacanza top", "reviewBody": "Bellissima vacanza all'insegna del buon cibo.", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" } },
+    { "@type": "Review", "author": { "@type": "Person", "name": "fiorellini2016" }, "name": "Relax", "reviewBody": "Una vacanza meravigliosa da ripetere sicuramente.", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" } },
+    { "@type": "Review", "author": { "@type": "Person", "name": "Rosy" }, "name": "Meraviglioso", "reviewBody": "Personale gentile, cibo buonissimo.", "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" } }
+  ]
+}

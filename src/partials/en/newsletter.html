@@ -1,0 +1,23 @@
+  <section class="newsletter" aria-labelledby="nl-title">
+    <div class="container">
+      <div class="newsletter__box">
+        <div>
+          <p class="eyebrow eyebrow--light">Newsletter</p>
+          <h2 id="nl-title">The best dates, before anyone else</h2>
+          <p>Exclusive offers, special dates and news from the hotel. No spam, just holidays.</p>
+        </div>
+        <form class="nl-form" id="nl-form" novalidate>
+          <div class="nl-form__row">
+            <label class="sr-only" for="nl-email">Your e-mail address</label>
+            <input id="nl-email" type="email" name="email" placeholder="Your e-mail" autocomplete="email" required>
+            <button class="btn btn--light" type="submit">Subscribe</button>
+          </div>
+          <label class="check check--light">
+            <input type="checkbox" name="privacy" required>
+            <span>I have read the <a href="https://www.hotelducadegliabruzzi.it/en/#privacy">privacy policy</a></span>
+          </label>
+          <p class="nl-form__msg" id="nl-msg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>

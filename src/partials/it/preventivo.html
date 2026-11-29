@@ -1,0 +1,123 @@
+    <!-- ============ 8. MODULO PREVENTIVO ============ -->
+    <section class="section section--sand" id="preventivo" aria-labelledby="quote-title">
+      <div class="container quote">
+        <div class="quote__intro">
+          <p class="eyebrow">Modulo di contatto</p>
+          <h2 id="quote-title">Richiedi un preventivo</h2>
+          <p>Indica date, trattamento e composizione della famiglia: ti risponderemo con la proposta migliore per il tuo soggiorno a Montesilvano.</p>
+          <ul class="quote__contacts">
+            <li><span>Telefono</span><a href="tel:+390854450700">085 4450700</a></li>
+            <li><span>WhatsApp</span><a href="https://wa.me/390854450700" rel="noopener" target="_blank">+39 085 4450700</a></li>
+            <li><span>Indirizzo</span>Via Carlo Maresca, 15 — 65015 Montesilvano (PE)</li>
+          </ul>
+        </div>
+
+        <!-- Collegare data-endpoint al booking engine / CRM (oggi il sito usa MrPRENO). Senza endpoint il form valida e mostra la conferma. -->
+        <form class="form" id="quote-form" novalidate data-endpoint="">
+          <fieldset>
+            <legend class="form__legend">Soggiorno</legend>
+            <div class="form__row form__row--2">
+              <div class="field">
+                <label for="f-arrivo">Data arrivo *</label>
+                <input id="f-arrivo" name="arrivo" type="date" required>
+              </div>
+              <div class="field">
+                <label for="f-partenza">Data partenza *</label>
+                <input id="f-partenza" name="partenza" type="date" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-trattamento">Seleziona un trattamento *</label>
+              <select id="f-trattamento" name="trattamento" required>
+                <option value="" selected disabled>Seleziona…</option>
+                <option>Pernottamento e colazione</option>
+                <option>Mezza Pensione</option>
+                <option>All Inclusive</option>
+                <option>Pensione Completa All Inclusive</option>
+              </select>
+            </div>
+            <div class="form__row form__row--2">
+              <div class="field">
+                <label for="f-adulti">N. Adulti *</label>
+                <select id="f-adulti" name="adulti" required>
+                  <option value="0">0</option><option value="1">1</option><option value="2" selected>2</option>
+                  <option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-bambini">N. Bambini</label>
+                <select id="f-bambini" name="bambini">
+                  <option value="0" selected>0</option><option value="1">1</option><option value="2">2</option>
+                  <option value="3">3</option><option value="4">4</option>
+                </select>
+              </div>
+            </div>
+            <div class="form__row form__row--ages" id="child-ages" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="form__legend">I tuoi dati</legend>
+            <div class="form__row form__row--2">
+              <div class="field">
+                <label for="f-nome">Nome *</label>
+                <input id="f-nome" name="nome" type="text" autocomplete="given-name" required>
+              </div>
+              <div class="field">
+                <label for="f-cognome">Cognome *</label>
+                <input id="f-cognome" name="cognome" type="text" autocomplete="family-name" required>
+              </div>
+            </div>
+            <div class="form__row form__row--2">
+              <div class="field">
+                <label for="f-email">E-mail *</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+              </div>
+              <div class="field">
+                <label for="f-tel">Telefono / WhatsApp *</label>
+                <div class="input-prefix">
+                  <span aria-hidden="true">+39</span>
+                  <input id="f-tel" name="telefono" type="tel" autocomplete="tel-national" inputmode="tel" pattern="[0-9\s]{6,15}" required>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-fonte">Come ci hai conosciuto?</label>
+              <select id="f-fonte" name="fonte">
+                <option value="" selected>Seleziona…</option>
+                <option>Ricerca su Google</option>
+                <option>Passaparola</option>
+                <option>Facebook</option>
+                <option>Clienti altri Hotel GM Hotels</option>
+                <option>LinkedIn</option>
+                <option>Altro</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-note">Note / Richieste particolari</label>
+              <textarea id="f-note" name="note" rows="4" placeholder="Es. culla, intolleranze alimentari, camere comunicanti…"></textarea>
+            </div>
+          </fieldset>
+
+          <div class="checks">
+            <label class="check">
+              <input type="checkbox" name="privacy" required>
+              <span>Ho letto e accetto l'<a href="https://www.hotelducadegliabruzzi.it/#privacy">informativa privacy</a> *</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" name="newsletter">
+              <span>Desidero ricevere offerte e novità via e-mail</span>
+            </label>
+          </div>
+
+          <p class="form__error" id="form-error" role="alert" hidden></p>
+          <button class="btn btn--primary btn--lg btn--block" type="submit">Invia richiesta di preventivo</button>
+          <p class="form__note">* Campi obbligatori</p>
+
+          <div class="form__success" id="form-success" hidden tabindex="-1">
+            <h3>Richiesta inviata</h3>
+            <p>Grazie! Ti contatteremo al più presto con la nostra proposta. Per urgenze chiama lo <a href="tel:+390854450700">085 4450700</a>.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
