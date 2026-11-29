@@ -436,12 +436,13 @@
     };
     bambini.addEventListener("change", renderAges);
 
-    $$("[data-offer]").forEach(function (a) {
-      a.addEventListener("click", function () {
-        var note = $("#f-note"), txt = T.offer + a.dataset.offer;
-        if (note.value.indexOf(txt) === -1) note.value = (note.value ? note.value + "\n" : "") + txt;
-      });
-    });
+    // offerta/camera scelta in un'altra pagina: la nota arriva già scritta
+    var addNote = function (label) {
+      var note = $("#f-note"), txt = T.offer + label;
+      if (note.value.indexOf(txt) === -1) note.value = (note.value ? note.value + "\n" : "") + txt;
+    };
+    try { var picked = sessionStorage.getItem("duca-offer"); if (picked) { addNote(picked); sessionStorage.removeItem("duca-offer"); } } catch (e) {}
+    $$("[data-offer]").forEach(function (a) { a.addEventListener("click", function () { addNote(a.dataset.offer); }); });
 
     var markField = function (el, msg) {
       var box = el.closest(".field") || el.closest(".check");
@@ -520,6 +521,13 @@
     });
     var editBtn = $("#form-edit");
     if (editBtn) editBtn.addEventListener("click", function () { success2.hidden = true; $("button[type=submit]", form).focus(); });
+  }
+
+  // pagine senza modulo: il link "Richiedi" porta la camera/offerta scelta alla pagina Contatti
+  if (!form) {
+    $$("[data-offer]").forEach(function (a) {
+      a.addEventListener("click", function () { try { sessionStorage.setItem("duca-offer", a.dataset.offer); } catch (e) {} });
+    });
   }
 
   /* ---------------------------------------------------------

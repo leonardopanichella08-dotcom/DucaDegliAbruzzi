@@ -1076,3 +1076,25 @@ body.nav-open .mobile-bar { transform: translateY(calc(100% + 24px)); }
   .contact-line { align-content: start; }
   .contact-line__value { font-size: clamp(1.5rem, 1rem + 1.2vw, 2.1rem); }
 }
+
+/* =========================================================
+   MINIMAL (revisione): meno decorazione, più respiro
+   ========================================================= */
+/* chiusura delle pagine: una riga centrata, senza fascia colorata */
+.cta-min { padding-block: clamp(64px, 9vw, 120px); border-top: 1px solid var(--line); }
+.cta-min__inner { text-align: center; max-width: 640px; }
+.cta-min h2 { font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.8rem); margin-bottom: .3em; }
+.cta-min p { color: var(--muted); margin-bottom: 28px; }
+
+/* footer a tre colonne, più quieto */
+.footer { margin-top: 0; }
+@media (min-width: 1000px) { .footer__grid { grid-template-columns: 2fr 1fr 1.4fr; } }
+.footer__links ul { gap: 0; }
+
+/* fasce colorate più leggere: meno blocchi pieni */
+.section--sand { background: var(--sand); }
+.section--white { background: transparent; border-top: 1px solid var(--line-soft); border-radius: 0; }
+.section + .section:not(.section--sand):not(.cta-min):not(.section--tight) { padding-top: clamp(40px, 6vw, 88px); }
+
+/* hero: niente indicatore di scorrimento */
+.hero__scroll { display: none !important; }

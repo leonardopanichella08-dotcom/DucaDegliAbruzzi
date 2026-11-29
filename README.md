@@ -1,41 +1,26 @@
 # Hotel Duca degli Abruzzi — nuovo sito
 
-È un sito statico **bilingue (IT/EN)**: HTML semantico, CSS e JavaScript senza librerie. Ha 14 pagine italiane, 14 inglesi e una 404. Ogni pagina sta **allo stesso indirizzo del sito attuale**, in tutte e due le lingue, così l'albero degli URL non cambia e non servono redirect.
+È un sito statico **bilingue (IT/EN)**: HTML semantico, CSS e JavaScript senza librerie. Ci sono 7 pagine per lingua e una 404.
 
 ```
-/                       Home
-/offerte/               Offerte
-/all-inclusive/         All Inclusive – Tutto compreso   ┐
-/family-hotel/          Family Hotel                     │
-/open-bar-in-spiaggia/  Spiaggia & Open Bar              │ nel menu, raggruppate
-/piscina-panoramica/    Piscina panoramica               │ sotto «Il soggiorno»
-/animazione/            Animazione                       │
-/virtual-room/          Game Experience                  ┘
-/camere/                Camere
-/ristorante/            Ristorante
-/gallery/               Gallery (filtri + lightbox)
-/dove-siamo/            Dove siamo (mappa + percorsi)
-/contatti/              Contatti
-/commenti/              Commenti e recensioni (link «Tutte le recensioni»)
-/404.html               pagina non trovata (noindex)
-
-/en/                    Home           /en/rooms/              Rooms
-/en/offers/             Offers         /en/restaurant/         Restaurant
-/en/all-inclusive/      All Inclusive  /en/entertainment/      Entertainment
-/en/family-hotel/       Family Hotel   /en/virtual-room/       Game Experience
-/en/open-bar-on-the-beach/  Beach & Open Bar                   /en/gallery/  Gallery
-/en/panoramic-pool/     Panoramic Pool /en/our-location/       Our location
-/en/contacts/           Contacts       /en/comments/           Reviews
+IT                        EN                      contenuto
+/                         /en/                    Home: hero, benvenuto, esperienze, camere, recensioni, FAQ
+/all-inclusive/           /en/all-inclusive/      formula, cosa comprende, #ristorante, non inclusi, servizi extra, FAQ
+/family-hotel/            /en/family-hotel/       Famiglie: servizi family, #animazione, #game (Game Experience)
+/spiaggia-e-piscina/      /en/beach-and-pool/     #spiaggia e Open Bar, noleggi, #piscina
+/camere/                  /en/rooms/              4 tipologie, #offerte (Bimbi gratis), altre foto
+/gallery/                 /en/gallery/            foto con filtri e lightbox
+/contatti/                /en/contacts/           contatti, #dove-siamo (mappa), #preventivo (unico modulo)
 ```
 
-Ogni pagina IT è collegata alla sua versione EN, e viceversa. Il collegamento passa per `hreflang` (con `x-default` sull'italiano), per il selettore IT | EN nella barra in alto, che porta alla stessa pagina nell'altra lingua, e per la sitemap con le alternative di lingua.
+I vecchi indirizzi del sito attuale (`/ristorante/`, `/animazione/`, `/virtual-room/`, `/open-bar-in-spiaggia/`, `/piscina-panoramica/`, `/offerte/`, `/dove-siamo/`, `/commenti/` e gli equivalenti `/en/`) fanno un **redirect permanente** alla sezione giusta. I redirect sono in `vercel.json`.
 
-L'ordine dei blocchi segue quello del sito attuale. Ogni pagina ha prima il suo contenuto, poi i blocchi comuni: Offerte → Modulo di contatto → Dicono di noi → Newsletter → Footer.
+Il modulo preventivo è **solo nella pagina Contatti**. Le altre pagine chiudono con una riga minima, «Pronto a partire? → Richiedi un preventivo». Se dalla pagina Camere si clicca «Richiedi questa camera», la scelta arriva già scritta nelle note del modulo.
 
 ## Come si lavora
 ```
 src/layout.html       testa, header, menu, icone, script: una volta sola; i testi fissi sono {{t:...}} (STRINGS in build.py)
-src/partials/it|en/   blocchi comuni tradotti (offerte, preventivo, recensioni, newsletter, footer)
+src/partials/it|en/   blocchi comuni tradotti (preventivo, recensioni, cta, footer)
 src/partials/hotel*.json  dati strutturati dell'hotel (hotel.en.json sovrascrive i testi in inglese)
 src/pages/it|en/      una pagina per file, con <!--meta {...}--> in cima; "alt" = stessa pagina nell'altra lingua
 assets/               css, js, logo (vengono copiati in site/)

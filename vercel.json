@@ -8,7 +8,174 @@
   "headers": [
     {
       "source": "/assets/(css|js)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/open-bar-in-spiaggia",
+      "destination": "/spiaggia-e-piscina/",
+      "permanent": true
+    },
+    {
+      "source": "/open-bar-in-spiaggia/",
+      "destination": "/spiaggia-e-piscina/",
+      "permanent": true
+    },
+    {
+      "source": "/piscina-panoramica",
+      "destination": "/spiaggia-e-piscina/#piscina",
+      "permanent": true
+    },
+    {
+      "source": "/piscina-panoramica/",
+      "destination": "/spiaggia-e-piscina/#piscina",
+      "permanent": true
+    },
+    {
+      "source": "/animazione",
+      "destination": "/family-hotel/#animazione",
+      "permanent": true
+    },
+    {
+      "source": "/animazione/",
+      "destination": "/family-hotel/#animazione",
+      "permanent": true
+    },
+    {
+      "source": "/virtual-room",
+      "destination": "/family-hotel/#game",
+      "permanent": true
+    },
+    {
+      "source": "/virtual-room/",
+      "destination": "/family-hotel/#game",
+      "permanent": true
+    },
+    {
+      "source": "/ristorante",
+      "destination": "/all-inclusive/#ristorante",
+      "permanent": true
+    },
+    {
+      "source": "/ristorante/",
+      "destination": "/all-inclusive/#ristorante",
+      "permanent": true
+    },
+    {
+      "source": "/offerte",
+      "destination": "/camere/#offerte",
+      "permanent": true
+    },
+    {
+      "source": "/offerte/",
+      "destination": "/camere/#offerte",
+      "permanent": true
+    },
+    {
+      "source": "/dove-siamo",
+      "destination": "/contatti/#dove-siamo",
+      "permanent": true
+    },
+    {
+      "source": "/dove-siamo/",
+      "destination": "/contatti/#dove-siamo",
+      "permanent": true
+    },
+    {
+      "source": "/commenti",
+      "destination": "/#recensioni",
+      "permanent": true
+    },
+    {
+      "source": "/commenti/",
+      "destination": "/#recensioni",
+      "permanent": true
+    },
+    {
+      "source": "/en/open-bar-on-the-beach",
+      "destination": "/en/beach-and-pool/",
+      "permanent": true
+    },
+    {
+      "source": "/en/open-bar-on-the-beach/",
+      "destination": "/en/beach-and-pool/",
+      "permanent": true
+    },
+    {
+      "source": "/en/panoramic-pool",
+      "destination": "/en/beach-and-pool/#piscina",
+      "permanent": true
+    },
+    {
+      "source": "/en/panoramic-pool/",
+      "destination": "/en/beach-and-pool/#piscina",
+      "permanent": true
+    },
+    {
+      "source": "/en/entertainment",
+      "destination": "/en/family-hotel/#animazione",
+      "permanent": true
+    },
+    {
+      "source": "/en/entertainment/",
+      "destination": "/en/family-hotel/#animazione",
+      "permanent": true
+    },
+    {
+      "source": "/en/virtual-room",
+      "destination": "/en/family-hotel/#game",
+      "permanent": true
+    },
+    {
+      "source": "/en/virtual-room/",
+      "destination": "/en/family-hotel/#game",
+      "permanent": true
+    },
+    {
+      "source": "/en/restaurant",
+      "destination": "/en/all-inclusive/#ristorante",
+      "permanent": true
+    },
+    {
+      "source": "/en/restaurant/",
+      "destination": "/en/all-inclusive/#ristorante",
+      "permanent": true
+    },
+    {
+      "source": "/en/offers",
+      "destination": "/en/rooms/#offerte",
+      "permanent": true
+    },
+    {
+      "source": "/en/offers/",
+      "destination": "/en/rooms/#offerte",
+      "permanent": true
+    },
+    {
+      "source": "/en/our-location",
+      "destination": "/en/contacts/#dove-siamo",
+      "permanent": true
+    },
+    {
+      "source": "/en/our-location/",
+      "destination": "/en/contacts/#dove-siamo",
+      "permanent": true
+    },
+    {
+      "source": "/en/comments",
+      "destination": "/en/#recensioni",
+      "permanent": true
+    },
+    {
+      "source": "/en/comments/",
+      "destination": "/en/#recensioni",
+      "permanent": true
     }
   ]
 }

@@ -34,36 +34,20 @@ LANGS = ("it", "en")
 NAV = {
     "it": [
         ("Home", "/"),
-        ("Offerte", "/offerte/"),
-        ("Il soggiorno", [
-            ("All Inclusive – Tutto compreso", "/all-inclusive/", "Pasti, Open Bar e servizi inclusi"),
-            ("Family Hotel", "/family-hotel/", "Sala Dudù, Baby Menù, club"),
-            ("Spiaggia & Open Bar", "/open-bar-in-spiaggia/", "Spiaggia privata e bar Il Duchetto"),
-            ("Piscina Panoramica", "/piscina-panoramica/", "Al terzo piano, vista mare"),
-            ("Animazione", "/animazione/", "Mini, Junior e Big Club"),
-            ("Game Experience", "/virtual-room/", "Sala Dudù e Virtual Playroom 3D"),
-        ]),
+        ("All Inclusive", "/all-inclusive/"),
+        ("Famiglie", "/family-hotel/"),
+        ("Spiaggia & Piscina", "/spiaggia-e-piscina/"),
         ("Camere", "/camere/"),
-        ("Ristorante", "/ristorante/"),
         ("Gallery", "/gallery/"),
-        ("Dove siamo", "/dove-siamo/"),
         ("Contatti", "/contatti/"),
     ],
     "en": [
         ("Home", "/en/"),
-        ("Offers", "/en/offers/"),
-        ("Your stay", [
-            ("All Inclusive", "/en/all-inclusive/", "Meals, Open Bar and services included"),
-            ("Family Hotel", "/en/family-hotel/", "Sala Dudù, Baby Menu, kids' clubs"),
-            ("Beach & Open Bar", "/en/open-bar-on-the-beach/", "Private beach and Il Duchetto bar"),
-            ("Panoramic Pool", "/en/panoramic-pool/", "On the third floor, sea view"),
-            ("Entertainment", "/en/entertainment/", "Mini, Junior and Big Club"),
-            ("Game Experience", "/en/virtual-room/", "Sala Dudù and 3D Virtual Playroom"),
-        ]),
+        ("All Inclusive", "/en/all-inclusive/"),
+        ("Families", "/en/family-hotel/"),
+        ("Beach & Pool", "/en/beach-and-pool/"),
         ("Rooms", "/en/rooms/"),
-        ("Restaurant", "/en/restaurant/"),
         ("Gallery", "/en/gallery/"),
-        ("Our location", "/en/our-location/"),
         ("Contacts", "/en/contacts/"),
     ],
 }
@@ -73,7 +57,7 @@ STRINGS = {
     "it": {
         "skip": "Vai al contenuto",
         "quick_contacts": "Contatti rapidi",
-        "where": "/dove-siamo/",
+        "where": "/contatti/#dove-siamo",
         "lang_label": "Lingua",
         "home_label": "Hotel Duca degli Abruzzi — Home",
         "nav_label": "Navigazione principale",
@@ -90,7 +74,7 @@ STRINGS = {
     "en": {
         "skip": "Skip to content",
         "quick_contacts": "Quick contacts",
-        "where": "/en/our-location/",
+        "where": "/en/contacts/#dove-siamo",
         "lang_label": "Language",
         "home_label": "Hotel Duca degli Abruzzi — Home",
         "nav_label": "Main navigation",
@@ -229,9 +213,13 @@ def load_pages() -> list[tuple[str, dict, str]]:
 
 
 def build() -> None:
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    OUT.mkdir()
+    # si svuota la cartella invece di eliminarla: un server di anteprima può tenerla aperta
+    OUT.mkdir(exist_ok=True)
+    for child in OUT.iterdir():
+        if child.is_dir():
+            shutil.rmtree(child)
+        else:
+            child.unlink()
     shutil.copytree(ROOT / "assets", OUT / "assets")
 
     layout = read(SRC / "layout.html")
@@ -252,12 +240,13 @@ def build() -> None:
     for lang, meta, body in pages:
         t = STRINGS[lang]
         other = "en" if lang == "it" else "it"
-        blocks = meta.get("blocks", ["offerte", "preventivo", "recensioni"])
+        blocks = meta.get("blocks", [])
         tail = "\n".join(partial(lang, b) for b in blocks)
         faq = ""
         if "<!--faq-->" in body:  # la FAQ va dopo i blocchi comuni, come in homepage
             body, faq = body.split("<!--faq-->", 1)
-        main = expand(body + tail + faq)
+        cta = partial(lang, "cta") if meta.get("cta", True) else ""
+        main = expand(body + tail + faq + cta)
         crumb_html, crumb_ld = crumbs(lang, meta)
         main = main.replace("{{crumbs}}", crumb_html)
 
@@ -288,7 +277,6 @@ def build() -> None:
                 .replace("{{preload}}", expand(meta.get("preload", "")))
                 .replace("{{nav}}", nav_html(lang, meta["path"]))
                 .replace("{{body_class}}", meta.get("bodyClass", "page"))
-                .replace("{{newsletter}}", partial(lang, "newsletter"))
                 .replace("{{footer}}", partial(lang, "footer"))
                 .replace("{{jsonld}}", jsonld(lang, meta, crumb_ld, faq_ld(main)))
                 .replace("{{main}}", main)

@@ -2,12 +2,15 @@
   "path": "/contatti/",
   "title": "Contatti · Hotel Duca degli Abruzzi a Montesilvano",
   "crumb": "Contatti",
-  "description": "Contatta l'Hotel Duca degli Abruzzi a Montesilvano: telefono 085 4450700, WhatsApp e modulo di richiesta preventivo. Via Carlo Maresca 15, 65015 Montesilvano (PE).",
+  "description": "Contatti e indicazioni per l'Hotel Duca degli Abruzzi, Via Carlo Maresca 15, Montesilvano (PE): telefono, WhatsApp, mappa e richiesta di preventivo.",
   "image": "{{img:crp1920x800-sf-contatti.jpg}}",
   "preload": "<link rel=\"preload\" as=\"image\" href=\"{{img:crp1920x800-sf-contatti.jpg}}\" fetchpriority=\"high\">",
   "alt": "/en/contacts/",
   "schema": "ContactPage",
-  "blocks": ["preventivo", "offerte", "recensioni"]
+  "blocks": [
+    "preventivo"
+  ],
+  "cta": false
 } -->
 
     <section class="page-hero" aria-labelledby="ph-title">
@@ -17,7 +20,7 @@
         {{crumbs}}
         <p class="eyebrow" data-hero-in>Contatti</p>
         <h1 id="ph-title" data-split>Contatti</h1>
-        <p class="page-hero__sub" data-hero-in>Siamo qui per aiutarti a organizzare la tua vacanza.</p>
+        <p class="page-hero__sub" data-hero-in>Telefono, WhatsApp, come arrivare e richiesta di preventivo.</p>
       </div>
     </section>
 
@@ -33,10 +36,44 @@
           <span class="contact-line__value">+39 085 4450700</span>
           <span class="contact-line__cta">Scrivici <span aria-hidden="true">→</span></span>
         </a>
-        <a class="contact-line" href="/dove-siamo/">
+        <a class="contact-line" href="/contatti/#dove-siamo">
           <span class="contact-line__label"><svg aria-hidden="true"><use href="#i-pin"/></svg>Indirizzo</span>
           <span class="contact-line__value">Via Carlo Maresca, 15<br>65015 Montesilvano (PE)</span>
           <span class="contact-line__cta">Come arrivare <span aria-hidden="true">→</span></span>
         </a>
+      </div>
+    </section>
+
+    <section id="dove-siamo" class="section">
+      <div class="container split">
+        <div class="split__text">
+          <p class="eyebrow">Come raggiungerci</p>
+          <h2>Sulla Riviera Adriatica, accanto a Pescara</h2>
+          <p class="lead">Montesilvano confina a nord con Pescara: l'hotel è a <em>80 metri dal mare</em>, sulla Riviera Adriatica.</p>
+          <ul class="routes">
+            <li class="route">
+              <span class="feature__icon"><svg><use href="#i-car"/></svg></span>
+              <h3>In auto</h3>
+              <p>Autostrada A14, uscita Pescara Nord – Città Sant'Angelo, poi direzione Montesilvano mare. Parcheggio gratuito vicino all'hotel.</p>
+            </li>
+            <li class="route">
+              <span class="feature__icon"><svg><use href="#i-train"/></svg></span>
+              <h3>In treno</h3>
+              <p>Linea Adriatica: stazioni di Montesilvano e di Pescara Centrale.</p>
+            </li>
+            <li class="route">
+              <span class="feature__icon"><svg><use href="#i-plane"/></svg></span>
+              <h3>In aereo</h3>
+              <p>L'Aeroporto d'Abruzzo di Pescara è a pochi chilometri dall'hotel.</p>
+            </li>
+          </ul>
+          <a class="btn btn--primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hotel+Duca+degli+Abruzzi+Via+Carlo+Maresca+15+Montesilvano" rel="noopener" target="_blank" style="margin-top:28px">Calcola il percorso</a>
+        </div>
+        <div class="split__media">
+          <figure class="ph ph--wide" style="margin-bottom:16px"><img src="https://www.hotelducadegliabruzzi.it/ATImg/gallery/fotogallery/gall_7652/7652_16458_354611.jpeg" alt="L'Hotel Duca degli Abruzzi visto dall'alto, con la piscina sul tetto" width="1200" height="900" loading="lazy" decoding="async"></figure>
+          <div class="map">
+            <iframe title="Mappa: Hotel Duca degli Abruzzi, Via Carlo Maresca 15, Montesilvano" src="https://www.google.com/maps?q=Hotel+Duca+degli+Abruzzi,+Via+Carlo+Maresca+15,+65015+Montesilvano+PE&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
       </div>
     </section>

@@ -3,11 +3,14 @@
   "alt": "/contatti/",
   "title": "Contacts · Hotel Duca degli Abruzzi in Montesilvano",
   "crumb": "Contacts",
-  "description": "Contact Hotel Duca degli Abruzzi in Montesilvano, Italy: phone +39 085 4450700, WhatsApp and quote request form. Via Carlo Maresca 15, 65015 Montesilvano (PE).",
+  "description": "Contacts and directions for Hotel Duca degli Abruzzi, Via Carlo Maresca 15, Montesilvano (PE), Italy: phone, WhatsApp, map and quote request.",
   "image": "{{img:crp1920x800-sf-contatti.jpg}}",
   "preload": "<link rel=\"preload\" as=\"image\" href=\"{{img:crp1920x800-sf-contatti.jpg}}\" fetchpriority=\"high\">",
   "schema": "ContactPage",
-  "blocks": ["preventivo", "offerte", "recensioni"]
+  "blocks": [
+    "preventivo"
+  ],
+  "cta": false
 } -->
 
     <section class="page-hero" aria-labelledby="ph-title">
@@ -17,7 +20,7 @@
         {{crumbs}}
         <p class="eyebrow" data-hero-in>Contacts</p>
         <h1 id="ph-title" data-split>Contacts</h1>
-        <p class="page-hero__sub" data-hero-in>We're here to help you plan your holiday.</p>
+        <p class="page-hero__sub" data-hero-in>Phone, WhatsApp, how to get here and quote request.</p>
       </div>
     </section>
 
@@ -33,10 +36,44 @@
           <span class="contact-line__value">+39 085 4450700</span>
           <span class="contact-line__cta">Message us <span aria-hidden="true">→</span></span>
         </a>
-        <a class="contact-line" href="/en/our-location/">
+        <a class="contact-line" href="/en/contacts/#dove-siamo">
           <span class="contact-line__label"><svg aria-hidden="true"><use href="#i-pin"/></svg>Address</span>
           <span class="contact-line__value">Via Carlo Maresca, 15<br>65015 Montesilvano (PE), Italy</span>
           <span class="contact-line__cta">Getting here <span aria-hidden="true">→</span></span>
         </a>
+      </div>
+    </section>
+
+    <section id="dove-siamo" class="section">
+      <div class="container split">
+        <div class="split__text">
+          <p class="eyebrow">Getting here</p>
+          <h2>On the Adriatic Riviera, next to Pescara</h2>
+          <p class="lead">Montesilvano borders Pescara to the north: the hotel is <em>80 metres from the sea</em>, on the Adriatic Riviera.</p>
+          <ul class="routes">
+            <li class="route">
+              <span class="feature__icon"><svg><use href="#i-car"/></svg></span>
+              <h3>By car</h3>
+              <p>A14 motorway, Pescara Nord – Città Sant'Angelo exit, then follow signs for Montesilvano mare. Free parking near the hotel.</p>
+            </li>
+            <li class="route">
+              <span class="feature__icon"><svg><use href="#i-train"/></svg></span>
+              <h3>By train</h3>
+              <p>Adriatic line: Montesilvano and Pescara Centrale stations.</p>
+            </li>
+            <li class="route">
+              <span class="feature__icon"><svg><use href="#i-plane"/></svg></span>
+              <h3>By plane</h3>
+              <p>Abruzzo Airport in Pescara is a few kilometres from the hotel.</p>
+            </li>
+          </ul>
+          <a class="btn btn--primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hotel+Duca+degli+Abruzzi+Via+Carlo+Maresca+15+Montesilvano" rel="noopener" target="_blank" style="margin-top:28px">Get directions</a>
+        </div>
+        <div class="split__media">
+          <figure class="ph ph--wide" style="margin-bottom:16px"><img src="https://www.hotelducadegliabruzzi.it/ATImg/gallery/fotogallery/gall_7652/7652_16458_354611.jpeg" alt="Hotel Duca degli Abruzzi from above, with its rooftop pool" width="1200" height="900" loading="lazy" decoding="async"></figure>
+          <div class="map">
+            <iframe title="Map: Hotel Duca degli Abruzzi, Via Carlo Maresca 15, Montesilvano" src="https://www.google.com/maps?q=Hotel+Duca+degli+Abruzzi,+Via+Carlo+Maresca+15,+65015+Montesilvano+PE&amp;hl=en&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
       </div>
     </section>
