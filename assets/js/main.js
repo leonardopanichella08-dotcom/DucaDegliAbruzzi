@@ -74,7 +74,9 @@
     burger.setAttribute("aria-expanded", String(open));
     burger.setAttribute("aria-label", open ? T.menuClose : T.menuOpen);
     document.body.classList.toggle("nav-open", open);
+    if (window.__lenis) window.__lenis[open ? "stop" : "start"]();
   }
+  nav.setAttribute("data-lenis-prevent", "");
   burger.addEventListener("click", function () { setNav(!nav.classList.contains("is-open")); });
   $$("a", nav).forEach(function (a) { a.addEventListener("click", function () { setNav(false); }); });
   $$(".nav__toggle").forEach(function (t) {
@@ -204,7 +206,16 @@
      5. Parallasse leggero delle foto grandi
      --------------------------------------------------------- */
   var par = $$("[data-parallax]");
-  if (par.length && !reduced) {
+  var hasGsap = !!(window.gsap && window.ScrollTrigger);
+  if (hasGsap) window.gsap.registerPlugin(window.ScrollTrigger);
+  if (par.length && !reduced && hasGsap) {
+    par.forEach(function (p) {
+      var img = p.querySelector("img");
+      if (!img) return;
+      window.gsap.fromTo(img, { "--py": "-30px" }, { "--py": "30px", ease: "none",
+        scrollTrigger: { trigger: p, start: "top bottom", end: "bottom top", scrub: true } });
+    });
+  } else if (par.length && !reduced) {
     var parTick = false;
     var paint = function () {
       parTick = false;
@@ -245,7 +256,7 @@
      7. Card che si inclinano con la luce + pulsanti magnetici
      --------------------------------------------------------- */
   if (fine && !reduced) {
-    var TILT = ".feature, .offer, .contact-card, .reviews-grid .review";
+    var TILT = ".feature, .offer, .bx, .review, .offer-feature, .faq__item";
     $$(TILT).forEach(function (c) { if (!c.closest(".rail")) c.classList.add("tilt"); });
     document.addEventListener("pointermove", function (e) {
       var c = e.target.closest && e.target.closest(".tilt");
@@ -562,8 +573,8 @@
       lbImg.alt = img.alt;
       lbCap.textContent = img.alt + " · " + (li + 1) + " / " + list.length;
     };
-    var open = function (it) { opener = it; show(visibleItems().indexOf(it)); lb.classList.add("is-open"); document.body.style.overflow = "hidden"; $(".lightbox__close", lb).focus(); };
-    var close = function () { lb.classList.remove("is-open"); document.body.style.overflow = ""; if (opener) opener.focus(); };
+    var open = function (it) { opener = it; show(visibleItems().indexOf(it)); lb.classList.add("is-open"); document.body.style.overflow = "hidden"; if (window.__lenis) window.__lenis.stop(); $(".lightbox__close", lb).focus(); };
+    var close = function () { lb.classList.remove("is-open"); document.body.style.overflow = ""; if (window.__lenis) window.__lenis.start(); if (opener) opener.focus(); };
     items.forEach(function (it) { it.addEventListener("click", function () { open(it); }); });
     $(".lightbox__close", lb).addEventListener("click", close);
     $(".lightbox__prev", lb).addEventListener("click", function () { show(li - 1); });
@@ -627,4 +638,67 @@
     });
     show(0);
   });
+  /* ---------------------------------------------------------
+     19. Pillola che scivola tra le voci del menu (desktop)
+     --------------------------------------------------------- */
+  var navList = $(".nav__list");
+  if (navList && fine) {
+    var pill = document.createElement("span");
+    pill.className = "nav__pill";
+    pill.setAttribute("aria-hidden", "true");
+    navList.appendChild(pill);
+    var moveTo = function (a) {
+      if (!a || window.innerWidth < 1240) { pill.classList.remove("is-on"); return; }
+      var lr = navList.getBoundingClientRect(), r = a.getBoundingClientRect();
+      pill.style.setProperty("--px", (r.left - lr.left) + "px");
+      pill.style.setProperty("--pw", r.width + "px");
+      pill.classList.add("is-on");
+    };
+    var current = $('.nav__list > li > a[aria-current="page"]', navList);
+    $$(".nav__list > li > a", navList).forEach(function (a) {
+      a.addEventListener("mouseenter", function () { moveTo(a); });
+      a.addEventListener("focus", function () { moveTo(a); });
+    });
+    navList.addEventListener("mouseleave", function () { moveTo(current); });
+    window.addEventListener("resize", function () { moveTo(current); });
+    raf(function () { moveTo(current); });
+    window.addEventListener("load", function () { moveTo(current); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moveTo(current); });
+  }
+
+  /* ---------------------------------------------------------
+     20. Scorrimento morbido (Lenis) + coreografia con GSAP
+     --------------------------------------------------------- */
+  if (!reduced && window.Lenis) {
+    var lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 1 });
+    window.__lenis = lenis;
+    if (hasGsap) {
+      lenis.on("scroll", window.ScrollTrigger.update);
+      window.gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+      window.gsap.ticker.lagSmoothing(0);
+    } else {
+      (function loop(t) { lenis.raf(t); requestAnimationFrame(loop); })(performance.now());
+    }
+    // ancore della stessa pagina: scorrimento morbido con lo spazio dell'header
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="#"]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+      var url = new URL(a.getAttribute("href"), location.href);
+      if (url.pathname !== location.pathname || !url.hash || url.hash === "#") return;
+      var el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      if (!el) return;
+      e.preventDefault();
+      header.classList.remove("is-hidden");
+      lenis.scrollTo(el, { offset: -(header.offsetHeight + 28), duration: 1.4 });
+      history.pushState(null, "", url.hash);
+    });
+  }
+  if (!reduced && hasGsap) {
+    var heroContent = $(".hero__content, .page-hero__content");
+    var heroBox2 = $(".hero, .page-hero");
+    if (heroContent && heroBox2) {
+      window.gsap.to(heroContent, { yPercent: -14, opacity: 0.25, ease: "none",
+        scrollTrigger: { trigger: heroBox2, start: "top top", end: "bottom top", scrub: true } });
+    }
+  }
 })();

@@ -82,3 +82,11 @@ Ogni informazione del sito viene dalle pagine ufficiali di hotelducadegliabruzzi
 - **Dati strutturati:** fascia di prezzo e coordinate stimate.
 
 Le foto delle camere seguono l'abbinamento della pagina Camere ufficiale. Le altre foto (hall, esterno con piscina sul tetto, camere senza tipologia indicata) vengono dalla gallery ufficiale e non sono attribuite a una tipologia.
+
+## Design (v3, 03/12)
+Lo stile è «quiet luxury»: palette del brand kit (avorio, espresso, un solo accento bordeaux), bordi sottili al posto delle ombre e molto spazio tra le sezioni.
+- **Elementi:** header flottante in vetro con una pillola che scivola tra le voci del menu, hero incorniciato, etichette a pillola con un punto che pulsa.
+- **Home:** fascia di numeri (solo dati verificati: 80 m, 100 m, 7 bevande, 5 posti letto), griglia a blocchi asimmetrica 7+5 / 5+7.
+- **Interazioni:** alone di luce che segue il puntatore sulle schede, pulsanti con pressione e riflesso.
+- **Chiusura:** grande blocco prima del footer e logotipo oversize nel footer.
+- **Movimento:** Lenis (scorrimento morbido) e GSAP + ScrollTrigger (parallasse e uscita dell'hero), caricati da cdn.jsdelivr.net. Se non si caricano o con «riduci movimento», il sito funziona uguale, senza effetti.
