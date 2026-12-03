@@ -1407,3 +1407,19 @@ body.nav-open .header__inner::before { background: rgba(250, 248, 245, .98); }
 .nav { z-index: -2; }
 @media (min-width: 1240px) { .nav { z-index: auto; } }
 @media (max-width: 1239px) { .nav { top: 0 !important; padding-top: calc(var(--nav-top, 84px) + 8px); } }
+
+/* ---------- Leggibilità: testo chiaro su superfici scure e foto ----------
+   Le regole generali (titoli e paragrafi color inchiostro) non devono vincere
+   dentro hero, fasce fotografiche e pannelli scuri. */
+.hero h1, .hero h2, .page-hero h1, .page-hero h2,
+.band__panel h2, .band__panel h3, .duo__body h3, .duo__body h2 { color: var(--ivory); }
+main .hero p.hero__lead:not(.eyebrow), main .page-hero p.page-hero__sub:not(.eyebrow) { color: rgba(248, 245, 241, .94); }
+main .band__panel p:not(.lead):not(.eyebrow):not(.badge),
+main .duo__body p:not(.lead):not(.eyebrow):not(.badge) { color: rgba(248, 245, 241, .9); }
+main .band__panel em, main .duo__body em { color: var(--ivory); }
+main .band__panel .notice, main .band__panel .notice span { color: rgba(248, 245, 241, .85); }
+.band__panel { background: rgba(30, 20, 17, .58); }
+.hero__content, .page-hero__content, .band__panel { text-shadow: 0 1px 18px rgba(20, 12, 10, .35); }
+.duo__panel::after { background: linear-gradient(180deg, rgba(30,20,17,0) 15%, rgba(30,20,17,.55) 48%, rgba(30,20,17,.92) 100%); }
+.duo__body { text-shadow: 0 1px 14px rgba(20, 12, 10, .45); }
+.duo__body .eyebrow, .duo__body .stack__num, .duo__body ul li { color: #fff; background: rgba(20, 12, 10, .45); border-color: rgba(255, 255, 255, .3); }
